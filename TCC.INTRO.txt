@@ -1,0 +1,200 @@
+INSTITUTO FEDERAL DE EDUCAÇÃO, CIÊNCIA E TECNOLOGIA DO PIAUÍ - IFPI CAMPUS TERESINA CENTRAL
+CURSO: ANÁLISE E DESENVOLVIMENTO DE SISTEMAS
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Segurança em Cartões MIFARE Classic: Análise das Vulnerabilidades e suas Implicações
+
+
+
+
+
+
+
+
+PEDRO GUILHERME LEAL DE ARAUJO
+
+
+
+
+
+
+
+
+
+
+
+
+TERESINA
+2025
+RESUMO
+O estudo aborda o funcionamento da tecnologia presente nos cartões MIFARE Classic, bem como as vulnerabilidades associadas ao seu uso. Esses cartões são amplamente empregados em diversos setores devido ao baixo custo e à facilidade de implementação. A partir de uma revisão teórica aprofundada, são analisadas e discutidas as fragilidades inerentes ao sistema, destacando riscos e limitações de segurança. O objetivo do trabalho é evidenciar essas vulnerabilidades e alertar para os perigos decorrentes da utilização da tecnologia sem uma avaliação adequada de riscos e da importância de medidas de proteção complementares.
+Palavras-chave: MIFARE Classic; segurança; criptografia; vulnerabilidades.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ABSTRACT
+
+This study examines the functioning of the technology used in MIFARE Classic cards, as well as the vulnerabilities associated with their use. These cards are widely employed across various sectors due to their low cost and ease of implementation. Based on an in-depth theoretical review, the inherent weaknesses of the system are analyzed and discussed, highlighting security risks and limitations. The purpose of this work is to expose these vulnerabilities and raise awareness of the dangers resulting from the use of this technology without proper risk assessment and the adoption of complementary protective measures.
+Keywords: MIFARE Classic; security; cryptography; vulnerabilities.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SUMÁRIO
+
+RESUMO	2
+ABSTRACT	3
+1 INTRODUÇÃO	5
+1.1 CONTEXTUALIZAÇÃO	5
+1.2 JUSTIFICATIVA	7
+1.3 OBJETIVOS	7
+1.3.1 O que compõe o objetivo:	7
+1.3.2 O que não compõe o objetivo:	7
+2 FUNDAMENTAÇÃO TEÓRICA	8
+2.1 IDENTIFICAÇÃO POR RADIOFREQUÊNCIA (RFID)	8
+2.1.1 Conceito e Definição de RFID	8
+2.1.2 Componentes Fundamentais de um Sistema RFID	8
+2.2 FUNDAMENTOS MIFARE ClASSIC	9
+2.2.1 Criptografia	9
+2.2.2 Estrutura do Cartão	9\
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+1 INTRODUÇÃO
+Neste capítulo será apresentada uma contextualização sobre o sistema MIFARE Classic, incluindo seus principais subsistemas e algoritmos, bem como sua origem, funcionamento, evolução e formas de uso mais comuns. Serão abordadas as características que contribuíram para sua ampla adoção em aplicações de controle de acesso, bilhetagem eletrônica e identificação, além das limitações que surgiram com o avanço das tecnologias de segurança.
+Em seguida, é apresentada a justificativa para a escolha do tema, destacando a relevância de compreender tanto os aspectos técnicos quanto às vulnerabilidades inerentes ao MIFARE Classic. Considerando que essa tecnologia ainda é amplamente utilizada mesmo após a descoberta de diversas falhas de segurança, torna-se essencial investigar seus riscos, analisar o impacto de seu uso inadequado e discutir a necessidade de substituição ou de adoção de medidas de proteção adicionais.
+Por fim, o capítulo introduz os objetivos do estudo e sua contribuição para a área de segurança da informação, oferecendo subsídios para que profissionais, instituições e usuários compreendam melhor os desafios relacionados ao emprego dessa tecnologia em sistemas críticos.
+1.1 CONTEXTUALIZAÇÃO
+	A tecnologia de Identificação por Radiofrequência (RFID) emergiu como uma solução eficiente para automatizar processos de identificação, rastreamento e autenticação em diversos setores. Inicialmente utilizada em aplicações industriais e logísticas, a RFID se expandiu rapidamente para áreas como transporte, controle de acesso, varejo, segurança patrimonial e identificação pessoal. Sua popularização decorre da capacidade de identificar objetos ou indivíduos sem contato físico e sem necessidade de linha de visão direta, o que a diferencia de tecnologias mais simples, como códigos de barras. Ao longo dos anos, melhorias nos componentes eletrônicos, redução de custos e padronização internacional contribuíram para consolidar a RFID como uma tecnologia amplamente empregada e integrada a sistemas críticos de gerenciamento e automação.
+RFID (Radio Frequency Identification) é uma tecnologia de comunicação que utiliza ondas de rádio para transmitir dados entre um dispositivo leitor e uma etiqueta ou cartão. A etiqueta RFID contém um chip eletrônico e uma antena responsáveis por armazenar e transmitir informações quando acionados pelo campo eletromagnético gerado pelo leitor. Dependendo do tipo de etiqueta, a alimentação pode ser passiva (sem bateria), semi passiva ou ativa (com bateria própria). A comunicação ocorre em diferentes faixas de frequência, podendo variar conforme a aplicação, o alcance necessário e o nível de segurança desejado, assim como mostrado por (Finkenzeller 2010). No contexto de identificação pessoal e controle de acesso, predominam as etiquetas passivas de alta frequência (HF), que operam em 13,56 MHz e proporcionam um equilíbrio adequado entre custo, desempenho e confiabilidade.
+Os cartões RFID representam uma das formas mais difundidas dessa tecnologia, principalmente devido à sua praticidade, baixo custo e ampla compatibilidade com sistemas de leitura. Eles são projetados para armazenar dados de forma simples e responder rapidamente a solicitações de leitores instalados em catracas, portas, validadores ou terminais de identificação. Em sistemas de transporte público, por exemplo, os cartões são utilizados para registro de créditos, validação de passagens e gestão de fluxo de usuários. Já em aplicações corporativas, servem como credenciais de acesso a ambientes físicos e sistemas internos. Dependendo do modelo, podem implementar mecanismos adicionais de autenticação, criptografia e controle de acesso, variando em robustez e complexidade. Entre os tipos mais conhecidos estão MIFARE Classic (como descrito em MIFARE Classic EV1 1K), MIFARE Plus, DESFire, HID iClass, entre outros, cada um com características específicas de segurança e capacidade de armazenamento.
+O MIFARE Classic foi introduzido no início da década de 1990 pela NXP Semiconductors como uma solução inovadora para bilhetagem eletrônica e controle de acesso baseado em RFID de alta frequência. Seu design buscou equilibrar simplicidade e eficiência, combinando capacidade de armazenamento razoável com mecanismos proprietários de autenticação para proteção dos dados. Rapidamente, tornou-se um padrão de mercado devido ao custo reduzido, facilidade de implementação e compatibilidade com uma grande variedade de leitores e sistemas. Por muitos anos, o MIFARE Classic dominou o mercado de transporte público em diversas cidades ao redor do mundo e desempenhou papel significativo na consolidação do uso de cartões sem contato. Apesar disso, com o avanço das pesquisas em segurança, limitações estruturais de seu algoritmo criptográfico e de seu modelo de proteção passaram a receber maior atenção, revelando fragilidades que motivaram a criação de tecnologias mais modernas.
+A segurança é um componente crítico em sistemas baseados em RFID, especialmente quando envolvidos na proteção de informações sensíveis, na autenticação de usuários e no controle de acesso a recursos físicos ou digitais. No caso do MIFARE Classic, o modelo de segurança foi inicialmente considerado suficiente para as demandas de sua época, pois utilizava um algoritmo criptográfico proprietário (CRYPTO-1)  e um mecanismo de autenticação que buscavam impedir o acesso não autorizado. Contudo, com a evolução das técnicas de análise criptográfica e o aumento da capacidade computacional, pesquisas independentes revelaram que a estrutura fechada do algoritmo e suas limitações internas o tornavam vulnerável a ataques que comprometeram sua confiabilidade, assim como mostrado por GARCIA, F. D.; ROSSUM. A partir desse cenário, o estudo sobre segurança em RFID tornou-se ainda mais relevante, uma vez que a continuidade do uso de tecnologias com fragilidades conhecidas pode expor sistemas inteiros a riscos significativos. Por isso, compreender como essas vulnerabilidades surgem e como impactam aplicações reais é essencial para orientar decisões sobre migração, atualização ou adoção de mecanismos compensatórios.
+
+1.2 JUSTIFICATIVA
+Apesar das falhas de segurança amplamente conhecidas na tecnologia MIFARE Classic, seu uso ainda permanece significativo em sistemas de controle de acesso, transporte público e identificação em diversos países e instituições. A grande base instalada, o baixo custo de implementação e a compatibilidade com infraestruturas já existentes fazem com que muitos sistemas continuem operando com essa tecnologia, mesmo após a divulgação de vulnerabilidades que comprometem a integridade e a confiabilidade dos dados armazenados nos cartões.
+Essa permanência no mercado cria um cenário de risco, no qual organizações podem manter um falso senso de segurança enquanto operam com um sistema cuja proteção já não atende aos padrões atuais de segurança da informação. Além disso, a substituição imediata por alternativas mais robustas nem sempre é viável devido a limitações financeiras, operacionais ou estruturais, o que reforça a necessidade de estudos que avaliem de forma clara e objetiva os riscos envolvidos.
+Diante disso, torna-se essencial compreender a fundo as fragilidades do MIFARE Classic, analisando seu impacto em sistemas reais e destacando a importância de medidas mitigatórias ou de migração para tecnologias mais modernas. Este estudo se justifica por contribuir para a conscientização de profissionais, instituições e usuários sobre os perigos associados ao uso continuado desse padrão, oferecendo subsídios técnicos que possam orientar decisões estratégicas em segurança da informação e gestão de riscos.
+
+1.3 OBJETIVOS
+1.3.1 O que compõe o objetivo:
+Levantamento bibliográfico sobre as falhas conhecidas (engenharia reversa, ataques à cifra Crypto‑1, ataques de replay, ataques por força bruta a chaves fracas, etc.);
+
+
+Análise técnica das características do protocolo e da cifragem;
+
+
+Demonstração experimental, em ambiente controlado e ético, de ataques clássicos que ilustram as vulnerabilidades e seu impacto prático;
+
+
+Recomendações de mitigação e caminhos para migração/atualização de sistemas que ainda utilizem MIFARE Classic.
+1.3.2 O que não compõe o objetivo:
+Não se trata de desenvolver ou distribuir ferramentas para facilitar atividades ilícitas.
+
+
+Não é um projeto para reconfigurar ou modificar sistemas operacionais de terceiros em produção.
+
+
+Não é o desenvolvimento de firmware para cartões ou leitores.
+
+2 FUNDAMENTAÇÃO TEÓRICA
+Para compreender melhor as decisões de projeto adotadas ao longo deste trabalho, é necessário apresentar alguns conceitos teóricos fundamentais relacionados à tecnologia RFID, à estrutura física dos cartões MIFARE Classic e aos algoritmos de criptografia que os implementam.
+2.1 IDENTIFICAÇÃO POR RADIOFREQUÊNCIA (RFID)
+O sistema MIFARE Classic insere-se no campo da tecnologia de Identificação por Radiofrequência (RFID), sendo fundamental a compreensão conceitual e estrutural deste paradigma de comunicação sem fio para a análise das vulnerabilidades do cartão.
+2.1.1 Conceito e Definição de RFID
+RFID (Radio-Frequency Identification) é uma tecnologia de comunicação sem fio que usa de campos eletromagnéticos para a identificação e rastreamento de etiquetas (tags) que, comumente, são anexadas em objetos, animais ou até pessoas. O sistema permite a transmissão sem necessidade de contato físico direto entre o leitor e a etiqueta.
+O princípio funciona com uma tag passiva, que não requer bateria ou qualquer fonte de energia, sendo energizada a partir do princípio da indução eletromagnética realizada por um leitor (reader). Assim que é energizada, ocorre a comunicação entre os dispositivos.	
+2.1.2 Componentes Fundamentais de um Sistema RFID
+Um sistema RFID é composto a partir de três elementos principais que interagem entre si e garantem a comunicação. São eles  o Transponder ou RF tag ou etiqueta, as Leitoras de etiquetas RFID e as antenas
+O transponder, ou RF tag, é o componente responsável por armazenar os dados. Geralmente consiste em um circuito integrado que contém memória para gravação, um circuito de controle e um modulador/desmodulador. No contexto do MIFARE Classic, é nesse componente que se encontram os setores de memória e a lógica de criptografia (Crypto-1).
+
+O leitor é o dispositivo responsável por gerenciar a comunicação e o fluxo de dados. Ele é composto por um transmissor/receptor de radiofrequência, que emite um sinal de RF por meio de sua antena para energizar e interrogar a tag; por uma unidade de processamento, que decodifica o sinal recebido e, em sistemas seguros, realiza processos de autenticação, como a verificação de chaves criptográficas; e por uma interface de comunicação, que conecta o sistema RFID ao host — seja um computador, controlador de acesso ou software de gerenciamento — permitindo o processamento e a aplicação dos dados lidos.
+
+A antena é responsável por emitir o sinal de radiofrequência que ativa a etiqueta e permite a leitura ou gravação de dados. Os sistemas RFID podem operar por dois métodos de acoplamento: proximidade eletromagnética (ou indutiva) e propagação por ondas eletromagnéticas. Além disso, as antenas podem ser encontradas em diversos tamanhos e formatos, adequando-se a diferentes aplicações e cenários de uso.
+
+
+
+2.2 FUNDAMENTOS MIFARE ClASSIC
+	2.2.1 Criptografia
+	2.2.2 Estrutura do Cartão
+
+
+
+

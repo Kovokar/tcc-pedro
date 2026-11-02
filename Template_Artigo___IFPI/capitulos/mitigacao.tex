@@ -1,0 +1,147 @@
+\chapter{Mitigação e estratégias de migração}\label{sec:mitigacao}
+
+
+\section{Tratamento do risco em sistemas legados}
+
+
+Uma vulnerabilidade pode ser tratada por redução, transferência, aceitação ou eliminação do risco. No contexto estudado, eliminar a exposição significa retirar o MIFARE Classic da função relevante; reduzir significa adicionar controles que diminuam probabilidade ou impacto; aceitar exige decisão documentada e compatível com o apetite de risco. A ausência de orçamento imediato não deve ser confundida com aceitação consciente.
+
+O tratamento deve começar pelo inventário de cartões, leitores, chaves, integrações e regras de negócio. Sem esse mapa, a organização pode substituir credenciais e conservar leitores em modo legado, ou migrar o cartão sem alterar a confiança indevida no UID. \citeonline{nist2012} recomenda que a análise considere ameaça, vulnerabilidade, probabilidade e impacto, estrutura que permite priorizar sistemas com dados sensíveis, valor financeiro ou acesso físico crítico.
+
+\section{Medidas compensatórias de curto prazo}
+
+
+A primeira medida é eliminar chaves padrão e identificar chaves repetidas. Quando a plataforma permitir, a diversificação reduz o domínio de comprometimento, pois uma chave extraída não se aplica automaticamente a toda a base. A chave mestre deve permanecer fora de dispositivos expostos e possuir processo de substituição. Os princípios de ciclo de vida de chaves apresentados por \citeonline{barker2020} ajudam a estruturar inventário, armazenamento, distribuição, rotação e resposta ao comprometimento.
+
+O UID não deve ser usado como único fator de autenticação. Além de não ser secreto, nem todo identificador de quatro bytes é necessariamente único, conforme a documentação da NXP \cite{nxpuid}. Sistemas que dependem desse valor precisam introduzir autenticação criptográfica e validação de estado. Se a substituição não puder ocorrer imediatamente, privilégios associados ao UID devem ser reduzidos e monitorados.
+
+Dados críticos não devem residir exclusivamente no cartão sem mecanismo de verificação. A retaguarda pode conservar o estado autoritativo, conferir contadores, verificar MACs quando suportados, detectar uso simultâneo e bloquear credenciais inconsistentes. A documentação de segurança sistêmica da NXP reúne diversificação, detecção de fraude, listas de bloqueio, renovação de chaves e proteção de terminais como controles complementares \cite{nxpsystem}.
+
+Também é necessário limitar impacto. Credenciais podem ter validade menor, limites de valor, permissões mínimas e revogação rápida. Logs devem relacionar leitor, horário, transação e resultado, respeitando privacidade e retenção necessária. Essas medidas não corrigem o Crypto1, mas reduzem o benefício de uma credencial comprometida e melhoram a capacidade de resposta.
+
+\section{Proteção de leitores e retaguarda}
+
+
+Leitores distribuídos constituem pontos de exposição. Se contêm chaves compartilhadas ou mestres em memória desprotegida, o comprometimento de um terminal pode ultrapassar o cartão individual. Uma arquitetura mais segura utiliza módulos apropriados, separa chaves por aplicação e leitor e limita comandos disponíveis. A comunicação entre terminal e servidor deve possuir autenticação, confidencialidade e integridade independentes do protocolo do cartão.
+
+A retaguarda deve desconfiar de entradas recebidas do cartão e do leitor. Validações incluem formato, faixa, sequência, estado anterior e coerência temporal. Alertas podem ser gerados para duplicidade, frequência incompatível, saldo impossível ou tentativas repetidas. Em operação offline, é preciso definir quais decisões podem ocorrer localmente e por quanto tempo, além de sincronizar listas e eventos quando a conexão retornar.
+
+\section{Critérios para a tecnologia sucessora}
+
+
+A escolha de um sucessor deve partir dos requisitos, não apenas da compatibilidade comercial. São critérios relevantes: algoritmo criptográfico público e atual; autenticação mútua; proteção de integridade das mensagens; desafios adequados; diversificação e renovação de chaves; armazenamento seguro; prevenção ou detecção de repetição; mecanismos transacionais; suporte do fabricante; avaliação independente; interoperabilidade; privacidade; desempenho e custo total.
+
+MIFARE Plus EV2 foi projetado para facilitar atualização de infraestruturas Classic. Sua documentação apresenta estrutura em setores, modo de compatibilidade e níveis que permitem transição para AES-128 e mensageria segura \cite{nxpplus2020,nxpplus2021}. A compatibilidade é útil para implantação faseada, mas cria um ponto de atenção: enquanto a operação permanecer em Crypto1, a exposição legada não foi removida.
+
+MIFARE DESFire EV3 utiliza estrutura de aplicações e arquivos, suporta ISO/IEC 14443-4 e oferece AES, proteção transacional e outros mecanismos declarados pelo fabricante \cite{nxpdesfire}. A arquitetura pode ser apropriada para novas instalações que exijam múltiplas aplicações e segurança superior, porém demanda avaliação de leitores, software e gestão operacional. Certificação do circuito não assegura que uma implantação com chaves fracas ou retaguarda vulnerável seja segura.
+
+O Quadro~\ref{qua:8} sintetiza as capacidades documentadas para comparação.
+
+\begingroup
+\small
+\setlength{\LTpre}{\baselineskip}
+\setlength{\LTpost}{\baselineskip}
+\begin{longtable}{P{0.2500\dimexpr\linewidth-8\tabcolsep\relax}P{0.2500\dimexpr\linewidth-8\tabcolsep\relax}P{0.2500\dimexpr\linewidth-8\tabcolsep\relax}P{0.2500\dimexpr\linewidth-8\tabcolsep\relax}}
+\caption{Comparação de capacidades para migração}\label{qua:8}\\
+\toprule
+\textbf{Critério} & \textbf{MIFARE Classic EV1} & \textbf{MIFARE Plus EV2} & \textbf{MIFARE DESFire EV3} \\
+\midrule
+\endfirsthead
+\multicolumn{4}{l}{\small Quadro \thetable{} --- continuação}\\
+\toprule
+\textbf{Critério} & \textbf{MIFARE Classic EV1} & \textbf{MIFARE Plus EV2} & \textbf{MIFARE DESFire EV3} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{4}{r}{\small Continua na próxima página.}\\
+\endfoot
+\bottomrule
+\endlastfoot
+Mecanismo principal & Crypto1 & Crypto1 legado e AES-128 conforme nível & AES e outros mecanismos documentados \\
+Organização & Setores e blocos & Setores e blocos compatíveis & Aplicações e arquivos \\
+Migração de infraestrutura Classic & Produto de origem & Foco em transição gradual & Exige integração mais ampla \\
+Mensageria segura atual & Limitada pelo Crypto1 & Disponível em níveis AES & Disponível conforme configuração \\
+Uso recomendado no TCC & Objeto da análise & Alternativa para migração compatível & Referência para nova arquitetura \\
+\end{longtable}
+\noindent\fontsize{10}{12}\selectfont Fonte: elaborado pelo autor com base em \citeonline{nxp1k,nxpplus2020,nxpplus2021,nxpdesfire}.\par
+\endgroup
+
+
+O quadro não constitui comparação exaustiva nem recomendação de compra. Antes de uma decisão, a organização deve verificar datasheets completos, versões ativas, certificações vigentes, disponibilidade de leitores e requisitos próprios.
+
+\section{Plano de migração}
+
+
+Uma migração controlada pode ser organizada em seis etapas. Primeiro, inventariar ativos, chaves, fluxos e dependências. Segundo, classificar aplicações por impacto e identificar exposições que exijam ação imediata. Terceiro, selecionar a arquitetura sucessora por requisitos e executar um piloto. Quarto, planejar coexistência com prazo, evitando que o modo legado se torne permanente. Quinto, substituir credenciais e atualizar leitores e retaguarda. Sexto, revogar chaves, remover aceitação do protocolo antigo e registrar a desativação.
+
+O Quadro~\ref{qua:9} sintetiza as entregas e os critérios de migração.
+
+\begingroup
+\small
+\setlength{\LTpre}{\baselineskip}
+\setlength{\LTpost}{\baselineskip}
+\begin{longtable}{P{0.3333\dimexpr\linewidth-6\tabcolsep\relax}P{0.3333\dimexpr\linewidth-6\tabcolsep\relax}P{0.3333\dimexpr\linewidth-6\tabcolsep\relax}}
+\caption{Etapas propostas para migração}\label{qua:9}\\
+\toprule
+\textbf{Etapa} & \textbf{Entrega} & \textbf{Critério de conclusão} \\
+\midrule
+\endfirsthead
+\multicolumn{3}{l}{\small Quadro \thetable{} --- continuação}\\
+\toprule
+\textbf{Etapa} & \textbf{Entrega} & \textbf{Critério de conclusão} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{3}{r}{\small Continua na próxima página.}\\
+\endfoot
+\bottomrule
+\endlastfoot
+Inventário & Relação de cartões, leitores, chaves e sistemas & Cobertura aprovada pelo responsável \\
+Avaliação & Matriz de risco e prioridade & Riscos críticos possuem tratamento \\
+Piloto & Relatório técnico e de interoperabilidade & Requisitos funcionais e de segurança atendidos \\
+Coexistência & Plano, prazo e monitoramento & Legado limitado e mensurável \\
+Substituição & Credenciais, leitores e integrações atualizados & Aceite técnico e operacional \\
+Desativação & Revogação e retirada do modo antigo & Classic não é mais aceito na função migrada \\
+\end{longtable}
+\noindent\fontsize{10}{12}\selectfont Fonte: elaborado pelo autor.\par
+\endgroup
+
+
+Durante a coexistência, o sistema tende a herdar a segurança do modo mais fraco aceito. Se uma nova credencial pode voltar a operar em modo Classic sem controle, o benefício do AES pode ser contornado. Testes de regressão devem verificar \textit{downgrade}, emissão, bloqueio, recuperação e atualização de chaves.
+
+\section{Matriz de recomendações}
+
+
+O Quadro~\ref{qua:10} sintetiza as recomendações discutidas.
+
+\begingroup
+\small
+\setlength{\LTpre}{\baselineskip}
+\setlength{\LTpost}{\baselineskip}
+\begin{longtable}{P{0.2500\dimexpr\linewidth-8\tabcolsep\relax}P{0.2500\dimexpr\linewidth-8\tabcolsep\relax}P{0.2500\dimexpr\linewidth-8\tabcolsep\relax}P{0.2500\dimexpr\linewidth-8\tabcolsep\relax}}
+\caption{Matriz de recomendações}\label{qua:10}\\
+\toprule
+\textbf{Risco identificado} & \textbf{Recomendação} & \textbf{Prioridade} & \textbf{Limitação} \\
+\midrule
+\endfirsthead
+\multicolumn{4}{l}{\small Quadro \thetable{} --- continuação}\\
+\toprule
+\textbf{Risco identificado} & \textbf{Recomendação} & \textbf{Prioridade} & \textbf{Limitação} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{4}{r}{\small Continua na próxima página.}\\
+\endfoot
+\bottomrule
+\endlastfoot
+UID como credencial & Adotar autenticação e validação no servidor & Alta & Pode exigir troca de cartão e leitor \\
+Chaves padrão & Personalizar imediatamente e auditar a base & Alta & Não corrige fragilidades do Crypto1 \\
+Chave única para todos & Diversificar e proteger a chave mestre & Alta & Depende de suporte e gestão segura \\
+Estado crítico apenas no cartão & Manter referência e detectar inconsistências na retaguarda & Alta & Requer integração e, em alguns casos, conectividade \\
+Ausência de revogação & Criar expiração, bloqueio e renovação & Alta & Listas precisam ser distribuídas e monitoradas \\
+Leitores com segredos expostos & Usar armazenamento protegido e privilégios mínimos & Alta & Pode exigir atualização de hardware \\
+Dependência indefinida do Classic & Aprovar plano de migração com prazo & Alta & Exige orçamento e governança \\
+Adoção de sucessor em modo legado & Planejar ativação efetiva do nível AES & Alta & Coexistência prolongada mantém exposição \\
+\end{longtable}
+\noindent\fontsize{10}{12}\selectfont Fonte: elaborado pelo autor.\par
+\endgroup

@@ -1,0 +1,70 @@
+\chapter{Planejamento experimental e plano de análise}\label{sec:planejamento}
+
+
+Esta seção representa o estado intermediário da pesquisa. Na versão final, esta seção deverá apresentar os resultados e sua discussão, com dados efetivamente observados e a descrição dos procedimentos necessários à sua interpretação.
+
+\section{Experimento E1 --- caracterização do cartão e da memória}
+
+
+O primeiro experimento estabelecerá a linha de base. O cartão será identificado quanto a tecnologia, capacidade declarada, UID apresentado, setores, blocos e condições de acesso visíveis. Em seguida, uma carga sintética será gravada em blocos autorizados. O objetivo não é demonstrar vulnerabilidade, mas confirmar que o ambiente lê e restaura corretamente a amostra.
+
+O resultado esperado do planejamento é uma ficha técnica e uma imagem de referência. Na análise final, a organização observada será comparada aos datasheets 1K ou 4K \cite{nxp4k,nxp1k}. Divergências deverão ser investigadas antes dos ataques, pois cartões compatíveis ou emulados podem responder de forma diferente.
+
+\section{Experimento E2 --- exposição por chave padrão}
+
+
+Um setor de teste será deliberadamente configurado com chave padrão conhecida, enquanto outro utilizará chave aleatória controlada. O ensaio verificará se a autenticação trivial alcança apenas o setor configurado e registrará as permissões resultantes. Esse cenário evidencia falha de personalização e fornece contraste para os experimentos criptográficos.
+
+O sucesso será a autenticação no setor com chave padrão e a execução de operação previamente permitida. O resultado não será apresentado como quebra do Crypto1. Na discussão, será relacionado à gestão de chaves e ao domínio de comprometimento.
+
+\section{Experimento E3 --- recuperação controlada de chave}
+
+
+Será selecionada uma técnica documentada compatível com a revisão do cartão e com o equipamento disponível. A chave desconhecida para a etapa operacional será gerada e registrada por um responsável ou procedimento separado, permitindo confirmar o resultado sem fornecê-la ao processo testado. O ensaio medirá interação, processamento e taxa de sucesso em repetições controladas.
+
+A técnica, o software e a versão deverão ser identificados na versão final. A seleção será fundamentada em \citeonline{garcia2009} ou \citeonline{meijer2015}, conforme o comportamento do PRNG e a disponibilidade de uma chave inicial. As precondições serão descritas antes do resultado, evitando comparação entre métodos diferentes.
+
+\section{Experimento E4 --- impacto lógico e controle compensatório}
+
+
+Depois da recuperação autorizada de uma chave, será verificado quais blocos e operações ficam acessíveis segundo as condições do setor. Uma aplicação simulada comparará dois modelos: aceitação baseada somente em dado do cartão e aceitação com estado de referência na retaguarda. O objetivo é demonstrar que a mesma fragilidade do cartão pode produzir consequências diferentes conforme a arquitetura.
+
+Não será usada infraestrutura real. A aplicação conterá identificadores e registros sintéticos. O critério de sucesso da mitigação será a detecção ou rejeição da inconsistência criada no cartão de teste. Esse cenário conectará a evidência criptográfica às recomendações de validação, auditoria e bloqueio.
+
+\section{Modelo de apresentação dos resultados}
+
+
+O Quadro~\ref{qua:7} sintetiza os campos previstos para resultados futuros.
+
+\begingroup
+\small
+\setlength{\LTpre}{\baselineskip}
+\setlength{\LTpost}{\baselineskip}
+\begin{longtable}{P{0.28\dimexpr\linewidth-10\tabcolsep\relax}*{4}{P{0.18\dimexpr\linewidth-10\tabcolsep\relax}}}
+\caption{Modelo de registro dos resultados ainda não obtidos}\label{qua:7}\\
+\toprule
+\textbf{Campo} & \textbf{E1} & \textbf{E2} & \textbf{E3} & \textbf{E4} \\
+\midrule
+\endfirsthead
+\multicolumn{5}{l}{\small Quadro \thetable{} --- continuação}\\
+\toprule
+\textbf{Campo} & \textbf{E1} & \textbf{E2} & \textbf{E3} & \textbf{E4} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{5}{r}{\small Continua na próxima página.}\\
+\endfoot
+\bottomrule
+\endlastfoot
+Repetição & A definir & A definir & A definir & A definir \\
+Precondição & A registrar & A registrar & A registrar & A registrar \\
+Tempo de interação & A medir & A medir & A medir & A medir \\
+Tempo de processamento & A medir & A medir & A medir & A medir \\
+Resultado & Não executado & Não executado & Não executado & Não executado \\
+Evidência & A produzir & A produzir & A produzir & A produzir \\
+\end{longtable}
+\noindent\fontsize{10}{12}\selectfont Fonte: elaborado pelo autor.\par
+\endgroup
+
+
+Para cada experimento, a discussão seguirá quatro perguntas: o que foi observado; quais precondições foram necessárias; como o resultado se compara à fonte original; e o que ele permite concluir sobre o risco. Afirmações que ultrapassem essas quatro dimensões deverão ser removidas ou sustentadas por evidência adicional.

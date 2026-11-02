@@ -1,50 +1,59 @@
-# abntex IFPI
-Modificações ao [abnTeX](https://github.com/abntex/abntex2) para TCCs do IFPI. Este projeto contém uma série de modificações e ajustes ao modelo abnTeX original as quais o adaptam para os padrões exigidos pelo IFPI, disponíveis através [deste link](http://www5.ifpi.edu.br/consup/attachments/article/18/Resolução%20nº%20116%20Manual%20Trabalhos%20Acadêmicos.pdf).
+# TCC 1 — Segurança em cartões MIFARE Classic
 
-O abnTeX-ifpi está na pasta abntex-ifpi. Todo o resto é meu TCC, que disponibilizo de forma integral junto ao abntex-ifpi para servir de consulta e base para trabalhos futuros :)
+Artigo adaptado de `../tcc-middle.md`, preservando o conteúdo relevante da versão intermediária. O Markdown original e a pasta `../TCC/` não foram modificados.
 
-Se você quer usar apenas o abntex-ifpi e fazer seu trabalho do seu jeito, você vai precisar apenas da pasta `abntex-ifpi`.
+## Documento e edição
 
-## Encontrei um problema/erro ou gostaria que algo fosse incluído no projeto
-Caso você encontre algum erro, problema de adequação com os padrões do manual do IFPI ou precise que algo novo seja incluído (ou algo que existe removido), basta [abrir uma Issue](https://github.com/g0dkar/abntex-ifpi/issues/new) aqui mesmo no Github.
+O arquivo principal é **`documento.tex`**. As sete seções do artigo são incluídas por `estrutura/textual.tex`: introdução, fundamentação teórica, vulnerabilidades e trabalhos relacionados, metodologia, planejamento experimental, mitigação e migração e considerações finais parciais. A ficha planejada para registrar os ensaios está no apêndice.
 
-## Não conheço o TeX/LaTeX... onde começar?
-Faremos em breve um guia ensinando do zero como começar a trabalhar com TeX/LaTeX e como fazer um trabalho acadêmico com ele :)
+Os resumos estão em `pre-textual/`; as referências efetivamente citadas, em `bibliografia.bib`. Autor, título, curso e instituição foram transcritos do texto-base. Os metadados pessoais e acadêmicos são editados em `configuracoes/metadados.tex`.
 
-## Como Usar
-Aqui veremos como utilizar o abntex-ifpi. Para essa parte é esperado que você tenha conhecimentos sobre TeX/LaTeX, mas nada muito avançado.
+O documento usa A4, Helvetica como aproximação à Arial, tamanho 12, espaçamento simples, recuo de 1,25 cm e margens superior/esquerda de 3 cm e inferior/direita de 2 cm. Os quadros usam fonte menor e podem continuar em outra página. Sumário e listas estão desativados, como na montagem de artigo do template recebido. A normalização segue as orientações locais do modelo; não foi realizada auditoria de conformidade com o manual vigente do IFPI.
 
-### Apenas o abntex-ifpi
-**Você pode pular esta parte se for utilizar o projeto todo como base para o seu trabalho**.
+## Compilação
 
-Para utilizar o abntex-ifpi, basta copiar a pasta `abntex-ifpi` dentro de seu projeto LaTeX e incluir o pacote com `\usepackage{abntex-ifpi/abntex-ifpi}`.
+Execute a partir desta pasta, com uma distribuição LaTeX contendo `abntex2`, `abntex2cite` e os pacotes declarados no preâmbulo:
 
-### Usando este projeto como base
+```sh
+latexmk -pdf -interaction=nonstopmode -halt-on-error documento.tex
+```
 
-Se você for usar esse projeto como ponto de partida é importante saber o que há em cada pasta do projeto:
+Alternativamente, use `pdflatex documento.tex`, `bibtex documento`, e mais duas passagens de `pdflatex documento.tex`. O Tectonic também pode montar o documento e executar BibTeX automaticamente com `tectonic --reruns 3 documento.tex`.
 
-* `abntex-ifpi`: Modificações do abnTeX para o IFPI. **Não mexa aqui**;
-* `estrutura`: Mantém as partes do documento que são o preâmbulo, pré-textual, textual e pós-textual - **Você adiciona e remove capítulos no arquivo textual.tex que fica aqui**;
-* `configuracoes`: Tem arquivos com várias configurações relacionadas ao documento final. **É aqui onde você configura o título do trabalho, Autor, Orientador e várias outras coisas**;
-* `pre-textual`: Aqui ficam os elementos pré-textuais como Resumo, Abstract, Agradecimento, etc.;
-* `pos-textual`: Aqui ficam os elementos pós-textuais como Bibliografia, Anexos, etc.;
-* `capitulos`: Aqui ficam os capítulos do trabalho.
+## Situação acadêmica e pendências
 
-O arquivo principal do projeto é o `documento.tex`, na pasta raiz. **Compile este arquivo e seu trabalho estará pronto**!
+Este é um **TCC 1 com resultados bibliográficos e planejamento experimental**. Os quatro ensaios não foram executados. Chaves, tempos, taxas de sucesso, equipamentos e resultados não foram inventados. As células de coleta são modelos a preencher após os testes; não representam observações.
 
-O banco de dados BibTeX da bibliografia do projeto fica no arquivo `bibliografia.bib`.
+Antes da entrega, confirmar:
 
-### Primeiros Passos
+- orientador e titulação, examinadores, ano e data de defesa;
+- necessidade da folha de aprovação nesta etapa, conforme orientação institucional;
+- modelos e revisões dos cartões, leitor, sistema e programas; propriedade ou autorização dos ativos;
+- técnica de recuperação compatível com a amostra e quantidade de repetições;
+- leitura das fontes integrais ainda pendentes e normalização exigida pelo curso.
 
-Apesar de ser bem _na cara_ a forma de trabalhar e botar a coisa toda para funcionar, recomendamos que você veja os seguintes arquivos na ordem que estão apresentados:
+Nenhum agradecimento ou termo de autorização fictício foi incluído. Anexos e conteúdo ilustrativo não entram no documento montado.
 
-1. `configuracoes/metadados.tex`: É onde você configura autor, titulo e outras coisas;
-2. `configuracoes/tipografia.tex`: Aqui você pode configurar que fonte seu documento vai usar;
-3. Na pasta `pre-textual`: Veja os arquivos que lhe interessarem na parte pré-textual. Observe que não há arquivos para as partes obrigatórias (como capa e folha de aprovação);
-4. `estrutura/textual.tex`: Aqui é onde você inclui e remove capítulos;
-5. Na pasta `capitulos`: Veja como são escritos os capítulos;
-6. `bibliografia.bib`: Este é o banco de dados das citações que você colocará no texto através do comando `\cite{nome-da-referencia-no-arquivo-bibliografia.bib}`;
-7. `documento.tex`: Arquivo principal do documento, e este que deve ser compilado para gerar seu trabalho.
+## Conferência das fontes — 2 de novembro de 2026
 
-## O que falta?
-Fazer um tutorial legal ensinando o básico do LaTeX de forma simples :)
+A conferência foi direcionada às afirmações centrais; acesso a um documento não significa revisão exaustiva de todo o seu conteúdo.
+
+| Fontes | Conferência nesta adaptação |
+| --- | --- |
+| Nohl et al. (2008), de Koning Gans, Hoepman e Garcia (2008), Garcia et al. (2008; 2009), Meijer e Verdult (2015) | Textos acessíveis em USENIX, arXiv e páginas acadêmicas ou dos autores; conferidos os mecanismos e as precondições centrais. Preservada a necessidade de chave inicial no cenário de 2015. |
+| Classic EV1 1K/4K, DESFire EV3, AN10927, AN10922 e AN10969 | Documentos oficiais acessíveis; conferidas características centrais de memória, identificadores, diversificação e limites dos controles sistêmicos. |
+| Folha pública do Plus EV2 de 2020 | Conferidas compatibilidade e migração para autenticação e mensageria AES. |
+| Datasheet Plus EV2 de 2021 | Metadados e capacidades na página oficial conferidos; o download do texto integral não foi acessível. Não se afirma validação detalhada de todas as configurações. |
+| Courtois, Nohl e O'Neil (2008) | Resumo e metadados no ePrint conferidos; PDF não acessível. Utilizado como referência complementar de ataques algébricos, sem importar tempos publicados. |
+| ISO/IEC 14443-2, 14443-3 e 18092 | Consultados resumos e metadados oficiais. Textos integrais não consultados; não se afirma conformidade normativa integral. |
+| NIST SP 800-12, SP 800-30 e SP 800-57 | Textos oficiais acessíveis; conferidos conceitos centrais de segurança, avaliação de risco e gestão de chaves. A autoria da SP 800-30 foi corrigida para Joint Task Force Transformation Initiative, conforme a publicação. |
+| Prodanov e Freitas (2013) | Livro disponível na Feevale; conferida a classificação da pesquisa. |
+| Finkenzeller (2010) | Mantida a referência do texto-base; o texto integral não foi acessível nesta adaptação. Requer conferência antes da versão final. |
+
+As afirmações históricas dependentes da página genérica do Classic foram retiradas ou substituídas por características sustentadas pelos datasheets consultados, pois o conteúdo daquela página não ficou disponível. O manual institucional, sem citação no corpo do texto adaptado, não foi incluído na bibliografia do artigo. As datas de consulta registradas no texto-base não foram apresentadas como consultas realizadas nesta adaptação.
+
+## Validação realizada
+
+O projeto foi compilado com Tectonic 0.15.0 e BibTeX, com três passagens adicionais explícitas de LaTeX. Essa opção evita um aviso do controle automático de passagens dessa versão do Tectonic. O PDF gerado contém 37 páginas, incluindo capa, folhas iniciais, resumos, corpo, referências e apêndice; não foi aplicada meta artificial de extensão.
+
+Foram conferidos a numeração hierárquica, os vínculos entre citações e as 22 referências, as referências cruzadas dos 11 quadros, os ambientes LaTeX e a preservação dos arquivos de origem. O log final não contém avisos de citações indefinidas ou de texto ultrapassando as caixas. Também foram inspecionadas a visão geral das páginas e amostras ampliadas do texto e das referências. Os experimentos e a auditoria integral de normalização institucional não fazem parte dessa validação.

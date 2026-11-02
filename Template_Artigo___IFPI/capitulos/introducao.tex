@@ -1,13 +1,80 @@
-% ----------------------------------------------------------
-% Introdução
-% ----------------------------------------------------------
-\chapter{Introdução}
+\chapter{Introdução}\label{sec:introducao}
 
-Primeira parte do texto deve ser clara, direta e concisa. Deve também conter as delimitações iniciais do assunto, a problematização, os objetivos gerais e operacionais (ou específicos), a delimitação do tema, bem como outros elementos essenciais para situar o leitor dentro do texto  \cite[p. 33]{sperandio}.
 
-Os trabalhos devem ser apresentados, no caso impresso, em papel branco ou reciclado no formato A4. O espaçamento entre linhas será simples, sem espaço entre parágrafos e com recuo de 1,25 cm no início de cada parágrafo. A fonte pode ser Arial ou Times New Roman (decisão do orientador) e deve permanecer uniforme durante todo o texto, tamanho 12. O tamanho das margens deve ser: superior = 3,0 cm; inferior = 2,0 cm; esquerda = 3,0 cm; direita = 2,0 cm.
+A identificação automática tornou-se parte da infraestrutura cotidiana de organizações públicas e privadas. Catracas, validadores de transporte, credenciais institucionais, sistemas de inventário e terminais de atendimento dependem da associação entre um objeto físico e informações processadas por um sistema computacional. Nesse contexto, a Identificação por Radiofrequência (\textit{Radio-Frequency Identification} --- RFID) possibilita a troca de dados entre um leitor e uma etiqueta sem contato elétrico direto e sem exigir linha de visada, característica que favorece rapidez e conveniência em operações repetitivas \cite{finkenzeller2010}.
 
-Palavras ou expressões estrangeiras devem estar em itálico. Nomes próprios ou de instituições, bem como de produtos (tais como livros, filmes, redes sociais, softwares e outros) não precisam estar em itálico.
+RFID não designa um único produto ou protocolo. A expressão abrange diferentes frequências, formas de alimentação, alcances, capacidades de memória e mecanismos de segurança. Uma etiqueta utilizada para inventário logístico, por exemplo, possui requisitos diferentes daqueles de uma credencial empregada para liberar uma porta ou descontar uma tarifa. Quando o dispositivo participa de uma decisão de autorização, o sistema precisa oferecer mais do que identificação: deve verificar se a credencial é autêntica, proteger dados relevantes e impedir que mensagens antigas ou conteúdos alterados sejam aceitos como válidos.
 
-Para os títulos das seções e subseções usar fonte Arial ou Times New Roman (uniforme), tamanho 12, alinhados à margem esquerda, com espaçamento simples entre as linhas, bem como entre os títulos e subseções das seções e o texto. As notas explicativas devem vir no rodapé da página onde são inseridas. As páginas devem apresentar numeração a partir da Introdução.
+Entre as soluções RFID de alta frequência, a família MIFARE adquiriu importância histórica em aplicações de bilhetagem e controle de acesso. Os datasheets do fabricante descrevem o emprego do MIFARE Classic em bilhetagem e controle de acesso \cite{nxp4k,nxp1k}. O MIFARE Classic opera a 13,56 MHz, utiliza interface baseada na ISO/IEC 14443 Type A e combina memória não volátil, divisão em setores, condições de acesso e autenticação por chaves. As variantes EV1 1K e 4K preservam uma arquitetura compatível com grande quantidade de leitores e sistemas existentes \cite{nxp4k,nxp1k}.
 
+O mecanismo criptográfico do cartão é a cifra de fluxo proprietária Crypto1, associada a chaves de 48 bits. Durante anos, o caráter fechado do algoritmo limitou a avaliação pública de suas propriedades. Esse cenário foi alterado por trabalhos de engenharia reversa e criptoanálise publicados em 2008. \citeonline{nohl2008} reconstruíram o funcionamento criptográfico a partir do circuito integrado e da análise do protocolo, mostrando que o custo de examinar uma implementação fechada não constituía uma barreira de segurança confiável. No mesmo período, \citeonline{gans2008} exploraram fraquezas do gerador pseudoaleatório e a maleabilidade da cifra de fluxo em um ataque prático. \citeonline{garcia2008} aprofundaram a descrição e a análise do Crypto1, enquanto \citeonline{courtois2008} estudaram ataques algébricos contra a cifra.
+
+Pesquisas posteriores ampliaram o modelo de ameaça. \citeonline{garcia2009} apresentaram técnicas que dependem apenas de interação sem fio com o cartão em determinadas condições, incluindo explorações relacionadas aos bits de paridade e à autenticação aninhada. Anos depois, \citeonline{meijer2015} analisaram cartões chamados endurecidos, nos quais problemas de aleatoriedade haviam sido modificados, e demonstraram que correções pontuais não eliminavam todas as fragilidades estruturais do Crypto1 e do protocolo. Em conjunto, esses trabalhos afastam a interpretação de que o problema se resume à capacidade computacional disponível para testar todas as chaves possíveis.
+
+Apesar disso, afirmar apenas que ``MIFARE Classic é inseguro'' seria insuficiente para uma análise acadêmica e para a tomada de decisão. Um cartão é somente um componente de uma arquitetura maior. O impacto de uma chave recuperada ou de dados copiados depende do modo como leitores, terminais e servidores interpretam essas informações. Um sistema que usa a mesma chave em toda a base e aceita o conteúdo do cartão como única fonte de verdade apresenta exposição diferente de outro que diversifica chaves, valida transações na retaguarda, mantém registros de auditoria e possui mecanismos de bloqueio. A documentação de segurança em nível de sistema da NXP ressalta a importância de diversificação, renovação de chaves, detecção de fraude e análise de risco, ainda que seu escopo principal se concentre em produtos mais recentes \cite{nxpsystem}.
+
+Essa distinção é essencial porque três categorias de problema se sobrepõem no debate. A primeira reúne fragilidades internas da cifra, como propriedades que reduzem sua segurança efetiva. A segunda envolve decisões do protocolo, a exemplo do tratamento de desafios e de informações auxiliares durante a autenticação. A terceira corresponde à implantação: chaves padrão, chaves iguais em inúmeros cartões, armazenamento de decisões críticas exclusivamente na credencial e uso do UID como prova de identidade. As duas primeiras categorias pertencem ao desenho da tecnologia; a terceira depende de decisões do integrador. Todas podem coexistir, mas demandam evidências e respostas diferentes.
+
+A permanência de uma base instalada amplia a relevância do tema. Trocar cartões, leitores, módulos de segurança, softwares e processos de emissão exige investimento, testes e um período de coexistência. A compatibilidade que reduz o custo inicial também pode prolongar a dependência de um mecanismo legado. As famílias MIFARE Plus e MIFARE DESFire oferecem mecanismos relevantes para comparação com o Classic \cite{nxpplus2020,nxpplus2021,nxpdesfire}. A disponibilidade desses mecanismos, contudo, não permite concluir que qualquer substituição seja suficiente. Uma migração segura precisa definir algoritmos, níveis de operação, gestão de chaves, validação de retaguarda e procedimento de desativação do legado.
+
+Diante desse cenário, o presente trabalho organiza evidências técnicas e científicas sobre as vulnerabilidades do MIFARE Classic, propõe sua verificação em ambiente controlado e discute suas implicações para sistemas reais. A contribuição pretendida não é disponibilizar meios para acesso indevido, mas oferecer uma análise defensiva que conecte arquitetura, vulnerabilidade, precondição, impacto e controle. Essa abordagem também evita apresentar resultados de uma bancada como prova de comprometimento de toda implantação que utilize a mesma família de cartões.
+
+\section{Problema de pesquisa}
+
+
+Quais vulnerabilidades conhecidas do MIFARE Classic comprometem suas propriedades de segurança e quais medidas técnicas e organizacionais podem reduzir os riscos enquanto sistemas legados são migrados para tecnologias mais robustas?
+
+O problema contém duas dimensões complementares. A primeira é analítica: identificar quais características do cartão e do protocolo foram efetivamente examinadas pela literatura e quais resultados podem ser reproduzidos em laboratório. A segunda é aplicada: interpretar o que essas fragilidades representam em uma arquitetura de uso e selecionar respostas proporcionais ao risco. A conexão entre as dimensões impede tanto a descrição puramente teórica quanto a formulação de recomendações sem relação com evidências.
+
+\section{Pressuposto de pesquisa}
+
+
+Parte-se do pressuposto de que os mecanismos nativos do MIFARE Classic, quando usados como principal ou única barreira de proteção, não fornecem garantias adequadas diante das técnicas publicamente conhecidas. Admite-se, ao mesmo tempo, que o risco de uma instalação não deriva apenas do cartão. Controles externos podem reduzir probabilidade, alcance ou impacto de determinados cenários, embora não corrijam a estrutura do Crypto1.
+
+Esse pressuposto será examinado por meio de fontes independentes, documentação do fabricante e ensaios controlados. Assim, uma demonstração de recuperação de chave não será automaticamente interpretada como clonagem bem-sucedida de um sistema completo. Será necessário indicar o que a chave protege, quais dados foram alcançados, quais validações externas existem e como a aplicação reage a inconsistências.
+
+\section{Justificativa}
+
+
+A relevância técnica da pesquisa decorre da coexistência entre uma tecnologia legada, vulnerabilidades amplamente documentadas e custos reais de substituição. Organizações podem manter cartões antigos porque a operação permanece funcional e porque incidentes não foram observados. Ausência de detecção, entretanto, não equivale a ausência de risco. Quando o mecanismo usado para autenticar ou proteger dados não oferece mais a resistência presumida no projeto original, decisões baseadas somente no histórico operacional podem sustentar um falso senso de segurança.
+
+Do ponto de vista acadêmico, o tema integra conteúdos do curso de Análise e Desenvolvimento de Sistemas. A avaliação exige compreender comunicação sem fio, estruturas de dados, autenticação, criptografia, arquitetura cliente-servidor, testes, documentação e gestão de riscos. Também permite discutir um princípio recorrente na segurança da informação: um componente não deve depender do segredo de seu algoritmo para permanecer seguro. A engenharia reversa descrita por \citeonline{nohl2008} transforma esse princípio em um caso concreto envolvendo hardware de baixo custo e ampla implantação.
+
+Há também relevância metodológica. Notícias e demonstrações públicas frequentemente reduzem ataques distintos à palavra ``clonagem'', sem explicitar acesso necessário, versão afetada, tempo, conhecimento prévio ou papel da retaguarda. Ao retornar às fontes primárias, este trabalho busca organizar uma terminologia mais precisa. Recuperar uma chave, ler um setor, alterar um bloco, copiar uma imagem de memória, emular uma credencial e obter autorização em um sistema são resultados relacionados, porém não equivalentes.
+
+Finalmente, a pesquisa pode apoiar decisões de transição. A migração pode ser inviável de forma imediata, mas isso não elimina a necessidade de inventário, priorização e prazo de desativação. Documentos sobre MIFARE Plus EV2 apresentam compatibilidade com a estrutura legada e migração para autenticação baseada em AES-128, enquanto o MIFARE DESFire EV3 adota outra organização, mensageria segura e mecanismos criptográficos públicos \cite{nxpplus2020,nxpplus2021,nxpdesfire}. A comparação dessas capacidades ajuda a formular critérios, sem transformar o seção em publicidade ou prescrição de um produto único.
+
+\section{Objetivos}
+
+
+\subsection{Objetivo geral}
+
+
+Analisar as vulnerabilidades de segurança do MIFARE Classic e suas implicações práticas, a fim de propor medidas de mitigação e diretrizes de migração para sistemas que ainda empregam essa tecnologia.
+
+\subsection{Objetivos específicos}
+
+
+\begin{itemize}
+\item Descrever os fundamentos de RFID e a arquitetura do MIFARE Classic, incluindo memória, autenticação, chaves de acesso e cifra Crypto1.
+\item Identificar e classificar, por meio da literatura científica e da documentação técnica, as principais vulnerabilidades e técnicas de ataque conhecidas.
+\item Relacionar as fragilidades identificadas às propriedades de confidencialidade, integridade, autenticidade e disponibilidade.
+\item Demonstrar, em ambiente controlado e autorizado, cenários selecionados que evidenciem o impacto prático das vulnerabilidades.
+\item Comparar os resultados experimentais com as conclusões apresentadas nas fontes estudadas.
+\item Propor medidas compensatórias para sistemas legados e critérios para migração a tecnologias mais robustas.
+\end{itemize}
+
+
+\section{Delimitação e aspectos éticos}
+
+
+O objeto principal é o MIFARE Classic, sobretudo as variantes 1K e 4K e os mecanismos relacionados à memória, às chaves setoriais, à autenticação e ao Crypto1. Produtos MIFARE Plus e MIFARE DESFire são tratados somente como referências de comparação e migração. O estudo não avalia toda a família MIFARE como se seus integrantes compartilhassem a mesma arquitetura de segurança.
+
+Os experimentos serão realizados exclusivamente com cartões e leitores pertencentes ao pesquisador ou formalmente autorizados. Dados, chaves, UIDs de referência e conteúdos gravados serão sintéticos. Não serão executados testes contra catracas, validadores, sistemas de transporte, instalações corporativas ou credenciais de terceiros. Também não fazem parte do escopo o desenvolvimento de firmware ofensivo, a alteração de equipamentos em produção ou a distribuição de segredos pertencentes a uma implantação real.
+
+A descrição acadêmica buscará oferecer reprodutibilidade suficiente para validar os resultados no ambiente autorizado, mas evitará direcionamento a um alvo específico. Logs e imagens deverão ser revisados antes da publicação para remover chaves, identificadores ou informações que possam ser confundidas com dados operacionais. Caso a instituição exija termo de autorização ou outro procedimento, essa documentação deverá ser incluída em anexo.
+
+\section{Organização do trabalho}
+
+
+A Seção~\ref{sec:fundamentacao} apresenta os fundamentos de RFID, as normas de comunicação, a arquitetura do MIFARE Classic e os conceitos de segurança usados na análise. A Seção~\ref{sec:vulnerabilidades} organiza a evolução das pesquisas, classifica as vulnerabilidades e discute suas implicações. A Seção~\ref{sec:metodologia} descreve a metodologia, o modelo de ameaça e os critérios de seleção dos ensaios. A Seção~\ref{sec:planejamento} estabelece o protocolo experimental e o plano para apresentação dos resultados, que deverão ser preenchidos após a execução. A Seção~\ref{sec:mitigacao} discute medidas compensatórias e critérios de migração. A Seção~\ref{sec:conclusao} reúne as considerações desta etapa e indica as atividades necessárias para a conclusão da pesquisa.

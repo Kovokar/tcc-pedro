@@ -1,11 +1,10 @@
-% ----------------------------------------------------------
-% Conclusão
-% ----------------------------------------------------------
-\vspace*{1cm}
-\chapter{Conclusão ou Considerações Finais}
+\chapter{Considerações finais parciais}\label{sec:conclusao}
 
-Feita com base nos objetivos propostos. Além de concluir os objetivos, o autor deverá dizer se a hipótese foi confirmada ou não e oferecer sugestões a fim de contribuir com as pesquisas da área \cite[p. 33]{sperandio}. A intervenção nunca deve ferir os direitos humanos. As considerações devem ser coerentes com todo o corpo textual e realmente mostrar-se eficaz.
 
-A lista de referências, ilustrada a seguir, é a relação de todas as obras citadas na pesquisa, organizada em ordem alfabética de entrada (autores pessoais, entidades ou títulos).
+Esta etapa do TCC 1 organizou o referencial necessário para analisar a segurança do MIFARE Classic. A literatura examinada demonstra que o Crypto1 e o protocolo de autenticação foram submetidos a engenharia reversa e a diferentes formas de criptoanálise. Os trabalhos não descrevem um único ataque universal: variam quanto a captura de comunicação, acesso ao cartão, conhecimento de chave, comportamento do PRNG e revisão do hardware. Preservar essas precondições é indispensável para uma conclusão válida.
 
-As referências devem ser indicadas em espaço simples (1,0), alinhadas à margem esquerda do texto e separadas entre si por uma linha em branco de espaço simples. 
+Também foi estabelecido que vulnerabilidade do cartão e risco do sistema não são equivalentes. Chaves padrão, reutilização, confiança no UID e ausência de validação ampliam a exposição, enquanto diversificação, retaguarda, detecção e revogação podem reduzir consequências. Tais controles não restauram a segurança estrutural do Crypto1 e, por isso, devem acompanhar um plano de migração.
+
+A revisão permite responder à dimensão bibliográfica do problema de pesquisa; a verificação no ambiente proposto permanece pendente porque os ensaios não foram executados. A próxima etapa consiste em identificar as amostras, finalizar a bancada, selecionar técnica compatível, realizar repetições e preencher a Seção~\ref{sec:planejamento} com evidências. Somente então será possível declarar quais vulnerabilidades foram confirmadas no ambiente, seus tempos, limitações e impacto simulado.
+
+Como direção preliminar, a migração deve considerar autenticação e mensageria baseadas em algoritmos atuais, gestão de chaves, validação de retaguarda e desativação verificável do modo legado. MIFARE Plus EV2 e MIFARE DESFire EV3 oferecem capacidades relevantes para comparação, mas a escolha final precisa decorrer dos requisitos e da avaliação de risco, e não da adoção isolada de um nome de produto.

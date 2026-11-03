@@ -32,7 +32,7 @@ Antes da entrega:
 <br><br><br>
 
 **TERESINA**  
-**[ANO DE DEFESA]**
+**2026**
 
 ---
 
@@ -49,7 +49,7 @@ Orientador(a): Prof.(a) [NOME DO(A) ORIENTADOR(A)]
 Coorientador(a), se houver: Prof.(a) [NOME]
 
 **TERESINA**  
-**[ANO DE DEFESA]**
+**2026**
 
 ---
 

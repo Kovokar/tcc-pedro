@@ -8,7 +8,7 @@ O arquivo principal é **`documento.tex`**. O corpo do TCC 1, incluído por `est
 
 Os resumos estão em `pre-textual/`; as referências efetivamente citadas, em `bibliografia.bib`. Autor, título, curso e instituição foram transcritos do texto-base. Os metadados pessoais e acadêmicos são editados em `configuracoes/metadados.tex`.
 
-O documento usa A4, Helvetica como aproximação à Arial, tamanho 12, espaçamento simples, recuo de 1,25 cm e margens superior/esquerda de 3 cm e inferior/direita de 2 cm. Os quadros usam fonte menor e podem continuar em outra página. Sumário e listas estão desativados, como na montagem de artigo do template recebido. A normalização segue as orientações locais do modelo; não foi realizada auditoria de conformidade com o manual vigente do IFPI.
+O documento usa A4, Helvetica como aproximação à Arial, tamanho 12, espaçamento simples, recuo de 1,25 cm e margens superior/esquerda de 3 cm e inferior/direita de 2 cm. Os quadros usam fonte menor e podem continuar em outra página. O sumário está ativado após os resumos, enquanto as listas permanecem desativadas. A normalização segue as orientações locais do modelo; não foi realizada auditoria de conformidade com o manual vigente do IFPI.
 
 ## Compilação
 
@@ -54,4 +54,4 @@ As afirmações históricas dependentes da página genérica do Classic foram re
 
 ## Validação do recorte para TCC 1
 
-O PDF atual foi recompilado com Tectonic 0.15.0 e BibTeX e contém 31 páginas. O desenvolvimento possui quatro seções, seguidas de Pesquisa futura no TCC 2. Os capítulos detalhados posteriores à metodologia e o apêndice não entram nesta versão. Foram conferidos os arquivos incluídos, os resumos, as citações e as referências cruzadas. O log final não apresenta avisos de compilação, citações indefinidas ou texto ultrapassando as caixas. Os ensaios não foram executados e a conformidade integral com o manual institucional não foi auditada.
+O PDF atual foi recompilado com latexmk, pdfLaTeX e BibTeX e contém 33 páginas, incluindo duas páginas de sumário após os resumos. O desenvolvimento possui quatro seções, seguidas de Pesquisa futura no TCC 2. Os capítulos detalhados posteriores à metodologia e o apêndice não entram nesta versão. Foram conferidos os arquivos incluídos, os resumos, as citações e as referências cruzadas. A compilação terminou sem erros, citações indefinidas ou texto ultrapassando as caixas; permanecem avisos da classe memoir sobre pacotes do template. Os ensaios não foram executados e a conformidade integral com o manual institucional não foi auditada.

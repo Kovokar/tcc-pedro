@@ -4,7 +4,7 @@ Artigo adaptado de `../tcc-middle.md`, preservando o conteúdo relevante da vers
 
 ## Documento e edição
 
-O arquivo principal é **`documento.tex`**. As sete seções do artigo são incluídas por `estrutura/textual.tex`: introdução, fundamentação teórica, vulnerabilidades e trabalhos relacionados, metodologia, planejamento experimental, mitigação e migração e considerações finais parciais. A ficha planejada para registrar os ensaios está no apêndice.
+O arquivo principal é **`documento.tex`**. O corpo do TCC 1, incluído por `estrutura/textual.tex`, compreende introdução, fundamentação teórica, vulnerabilidades e trabalhos relacionados e metodologia. Após a metodologia, a seção Pesquisa futura no TCC 2 reúne as atividades previstas para a próxima etapa. Os arquivos detalhados de planejamento experimental, mitigação, considerações finais e ficha de ensaios foram preservados para reaproveitamento no TCC 2, mas não são incluídos no PDF atual.
 
 Os resumos estão em `pre-textual/`; as referências efetivamente citadas, em `bibliografia.bib`. Autor, título, curso e instituição foram transcritos do texto-base. Os metadados pessoais e acadêmicos são editados em `configuracoes/metadados.tex`.
 
@@ -22,7 +22,7 @@ Alternativamente, use `pdflatex documento.tex`, `bibtex documento`, e mais duas 
 
 ## Situação acadêmica e pendências
 
-Este é um **TCC 1 com resultados bibliográficos e planejamento experimental**. Os quatro ensaios não foram executados. Chaves, tempos, taxas de sucesso, equipamentos e resultados não foram inventados. As células de coleta são modelos a preencher após os testes; não representam observações.
+Este é um **TCC 1 com resultados bibliográficos e planejamento experimental**. Os quatro ensaios não foram executados. Chaves, tempos, taxas de sucesso, equipamentos e resultados não foram inventados. A execução experimental, a análise dos resultados e a consolidação das recomendações ficam para o TCC 2.
 
 Antes da entrega, confirmar:
 
@@ -52,8 +52,6 @@ A conferência foi direcionada às afirmações centrais; acesso a um documento 
 
 As afirmações históricas dependentes da página genérica do Classic foram retiradas ou substituídas por características sustentadas pelos datasheets consultados, pois o conteúdo daquela página não ficou disponível. O manual institucional, sem citação no corpo do texto adaptado, não foi incluído na bibliografia do artigo. As datas de consulta registradas no texto-base não foram apresentadas como consultas realizadas nesta adaptação.
 
-## Validação realizada
+## Validação do recorte para TCC 1
 
-O projeto foi compilado com Tectonic 0.15.0 e BibTeX, com três passagens adicionais explícitas de LaTeX. Essa opção evita um aviso do controle automático de passagens dessa versão do Tectonic. O PDF gerado contém 37 páginas, incluindo capa, folhas iniciais, resumos, corpo, referências e apêndice; não foi aplicada meta artificial de extensão.
-
-Foram conferidos a numeração hierárquica, os vínculos entre citações e as 22 referências, as referências cruzadas dos 11 quadros, os ambientes LaTeX e a preservação dos arquivos de origem. O log final não contém avisos de citações indefinidas ou de texto ultrapassando as caixas. Também foram inspecionadas a visão geral das páginas e amostras ampliadas do texto e das referências. Os experimentos e a auditoria integral de normalização institucional não fazem parte dessa validação.
+O PDF atual foi recompilado com Tectonic 0.15.0 e BibTeX e contém 31 páginas. O desenvolvimento possui quatro seções, seguidas de Pesquisa futura no TCC 2. Os capítulos detalhados posteriores à metodologia e o apêndice não entram nesta versão. Foram conferidos os arquivos incluídos, os resumos, as citações e as referências cruzadas. O log final não apresenta avisos de compilação, citações indefinidas ou texto ultrapassando as caixas. Os ensaios não foram executados e a conformidade integral com o manual institucional não foi auditada.

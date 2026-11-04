@@ -8,7 +8,7 @@ Normalização de Trabalhos Acadêmicos do IFPI (2024). A paginação exata depe
 diagramação, das figuras, dos quadros e das configurações do arquivo final.
 
 Antes da entrega:
-- substituir as marcações [PREENCHER] e [INSERIR];
+- confirmar os exemplos de planejamento e substituir as marcações [INSERIR];
 - executar os experimentos e substituir o Capítulo 5 por resultados observados;
 - revisar as citações diretamente nas fontes integrais;
 - gerar sumário, listas e paginação automaticamente;
@@ -508,16 +508,16 @@ Ficam fora do escopo o comprometimento do sistema operacional de leitores, a ext
 
 ## 4.5 Ambiente experimental
 
-A bancada será isolada de sistemas de acesso, transporte ou pagamento. Os cartões conterão dados sintéticos e valores sem utilidade externa. A configuração final deverá ser registrada no quadro a seguir.
+A bancada será isolada de sistemas de acesso, transporte ou pagamento. Os cartões conterão dados sintéticos e valores sem utilidade externa. O quadro a seguir contém uma configuração hipotética, a confirmar antes dos ensaios.
 
 | Item | Modelo ou versão | Função | Controle de autorização |
 |---|---|---|---|
-| Cartão 1 | [PREENCHER] | Amostra MIFARE Classic 1K | Propriedade do pesquisador |
-| Cartão 2 | [PREENCHER] | Amostra alternativa/endurecida, se disponível | Propriedade do pesquisador |
-| Leitor | [PREENCHER] | Comunicação e captura em bancada | Propriedade/autorização documentada |
-| Computador | [PREENCHER] | Execução e registro | Ambiente local isolado |
-| Sistema operacional | [PREENCHER] | Plataforma de teste | Versão registrada |
-| Software | [PREENCHER] | Leitura e ensaio autorizado | Nome, versão e origem registrados |
+| Cartão 1 | Classic EV1 1K (proposto) | Amostra MIFARE Classic 1K | Propriedade a confirmar |
+| Cartão 2 | Classic 1K de outra revisão (proposto) | Amostra alternativa/endurecida, se disponível | Propriedade a confirmar |
+| Leitor | Proxmark3 RDV4 (proposto) | Comunicação e captura em bancada | Propriedade/autorização a documentar |
+| Computador | Notebook x86-64 (proposto) | Execução e registro | Ambiente local isolado |
+| Sistema operacional | Ubuntu 24.04 LTS (proposto) | Plataforma de teste | Versão a registrar |
+| Software | Cliente Proxmark3 (proposto) | Leitura e ensaio autorizado | Versão e origem a registrar |
 
 Antes de cada execução, será criada uma imagem de referência da memória permitida, e os artefatos receberão identificação por experimento e repetição. Quando possível, hashes serão usados para demonstrar integridade dos arquivos de evidência. Depois do ensaio, o cartão será restaurado ao estado inicial ou separado para evitar uso acidental.
 
@@ -529,7 +529,7 @@ O sucesso criptográfico será definido como recuperação confirmada da chave d
 
 ## 4.7 Tratamento dos dados
 
-Cada repetição terá data, duração, hardware, software, configuração inicial, saída relevante e observações. Os tempos serão apresentados com unidade e separados entre interação com o cartão e processamento posterior. Para cada cenário, serão realizadas [PREENCHER: quantidade] repetições, justificadas de acordo com duração, estabilidade e risco de desgaste da amostra.
+Cada repetição terá data, duração, hardware, software, configuração inicial, saída relevante e observações. Os tempos serão apresentados com unidade e separados entre interação com o cartão e processamento posterior. Para cada cenário, planejam-se inicialmente três repetições, quantidade a confirmar conforme duração, estabilidade e risco de desgaste da amostra.
 
 Resultados malsucedidos serão preservados. Uma falha pode decorrer de versão diferente, configuração incorreta, incompatibilidade de leitor, proteção adicional ou comportamento não previsto. Excluir essas ocorrências produziria uma visão distorcida da reprodutibilidade. Na discussão, será feita comparação entre mediana, intervalo observado e valores descritos na literatura, sem presumir equivalência de hardware.
 
@@ -579,10 +579,10 @@ Não será usada infraestrutura real. A aplicação conterá identificadores e r
 
 | Experimento | Repetição | Precondição | Interação | Processamento | Resultado | Evidência |
 |---|---:|---|---:|---:|---|---|
-| E1 | 1 | [PREENCHER] | [TEMPO] | [TEMPO] | [RESULTADO] | [ARTEFATO] |
-| E2 | 1 | [PREENCHER] | [TEMPO] | [TEMPO] | [RESULTADO] | [ARTEFATO] |
-| E3 | 1 | [PREENCHER] | [TEMPO] | [TEMPO] | [RESULTADO] | [ARTEFATO] |
-| E4 | 1 | [PREENCHER] | [TEMPO] | [TEMPO] | [RESULTADO] | [ARTEFATO] |
+| E1 | 1 | Cartão de teste próprio ou autorizado | — | — | Não executado no TCC 1 | — |
+| E2 | 1 | Chave padrão deliberada em cartão de teste | — | — | Não executado no TCC 1 | — |
+| E3 | 1 | Amostra e técnica compatíveis, a confirmar | — | — | Não executado no TCC 1 | — |
+| E4 | 1 | Aplicação simulada com dados sintéticos | — | — | Não executado no TCC 1 | — |
 
 Para cada experimento, a discussão seguirá quatro perguntas: o que foi observado; quais precondições foram necessárias; como o resultado se compara à fonte original; e o que ele permite concluir sobre o risco. Afirmações que ultrapassem essas quatro dimensões deverão ser removidas ou sustentadas por evidência adicional.
 
@@ -729,20 +729,20 @@ ROSS, Ron. **Guide for conducting risk assessments**. Gaithersburg: National Ins
 
 | Campo | Registro |
 |---|---|
-| Identificador do experimento | [PREENCHER] |
-| Data e hora | [PREENCHER] |
-| Responsável | [PREENCHER] |
-| Cartão, modelo e revisão | [PREENCHER] |
-| Leitor e firmware | [PREENCHER] |
-| Sistema e software | [PREENCHER] |
-| Estado inicial | [PREENCHER] |
-| Precondição | [PREENCHER] |
-| Procedimento executado | [PREENCHER] |
-| Resultado observado | [PREENCHER] |
-| Duração de interação | [PREENCHER] |
-| Duração de processamento | [PREENCHER] |
-| Evidências | [PREENCHER] |
-| Estado após restauração | [PREENCHER] |
+| Identificador do experimento | Exemplo de código: E1-R01 |
+| Data e hora | Não executado no TCC 1 |
+| Responsável | Pedro Guilherme Leal de Araujo (proposto) |
+| Cartão, modelo e revisão | Classic EV1 1K; revisão a registrar (proposto) |
+| Leitor e firmware | Proxmark3 RDV4; firmware a registrar (proposto) |
+| Sistema e software | Ubuntu 24.04 LTS e cliente Proxmark3 (propostos) |
+| Estado inicial | Imagem de referência a coletar antes do ensaio |
+| Precondição | Cartão próprio ou autorizado com dados sintéticos |
+| Procedimento executado | Não executado no TCC 1 |
+| Resultado observado | Não executado no TCC 1 |
+| Duração de interação | Não medida |
+| Duração de processamento | Não medida |
+| Evidências | Nenhuma; ensaio pendente |
+| Estado após restauração | Não aplicável antes da execução |
 
 # ANEXO A — DOCUMENTOS DE AUTORIZAÇÃO
 

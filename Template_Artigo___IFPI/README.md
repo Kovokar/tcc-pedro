@@ -22,11 +22,11 @@ Alternativamente, use `pdflatex documento.tex`, `bibtex documento`, e mais duas 
 
 ## Situação acadêmica e pendências
 
-Este é um **TCC 1 com resultados bibliográficos e planejamento experimental**. Os quatro ensaios não foram executados. Chaves, tempos, taxas de sucesso, equipamentos e resultados não foram inventados. A execução experimental, a análise dos resultados e a consolidação das recomendações ficam para o TCC 2.
+Este é um **TCC 1 com resultados bibliográficos e planejamento experimental**. Os quatro ensaios não foram executados. O quadro da bancada contém exemplos hipotéticos de equipamentos e software, identificados como propostos; sua disponibilidade, versões e autorização ainda precisam ser confirmadas. Chaves, tempos, taxas de sucesso e resultados experimentais não foram inventados. A execução experimental, a análise dos resultados e a consolidação das recomendações ficam para o TCC 2.
 
 Antes da entrega, confirmar:
 
-- orientador e titulação, examinadores, ano e data de defesa;
+- examinadores e data de defesa;
 - necessidade da folha de aprovação nesta etapa, conforme orientação institucional;
 - modelos e revisões dos cartões, leitor, sistema e programas; propriedade ou autorização dos ativos;
 - técnica de recuperação compatível com a amostra e quantidade de repetições;

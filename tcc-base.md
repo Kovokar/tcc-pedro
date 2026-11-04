@@ -24,7 +24,7 @@ BASE DE TRABALHO
 
 - Adequar capa, folha de rosto, margens, fonte, espaçamento, paginação e elementos
   pré-textuais ao manual institucional vigente do IFPI.
-- Substituir todas as marcações [PREENCHER], [CITAR], [VALIDAR] e [RESULTADO] antes
+- Substituir todas as marcações [CITAR], [VALIDAR] e [RESULTADO] antes
   da entrega.
 - Não manter no texto final afirmações factuais sem fonte.
 - Atualizar o resumo somente depois de concluir os experimentos e a análise.
@@ -283,16 +283,16 @@ Organizar os impactos por propriedade e ativo afetado:
 
 | Fragilidade ou cenário | Propriedade afetada | Consequência possível | Condição necessária | Controle existente |
 |---|---|---|---|---|
-| [PREENCHER] | Confidencialidade | Leitura indevida | [PREENCHER] | [PREENCHER] |
-| [PREENCHER] | Integridade | Alteração não autorizada | [PREENCHER] | [PREENCHER] |
-| [PREENCHER] | Autenticidade | Aceitação de credencial indevida | [PREENCHER] | [PREENCHER] |
-| [PREENCHER] | Disponibilidade | Bloqueio ou indisponibilidade | [PREENCHER] | [PREENCHER] |
+| Chave de setor recuperada | Confidencialidade | Leitura indevida | Chave com permissão de leitura | Diversificação e redução de dados sensíveis |
+| Escrita permitida à chave comprometida | Integridade | Alteração não autorizada | Bits de acesso permitem escrita | Validação na retaguarda e registros de auditoria |
+| UID usado como única credencial | Autenticidade | Aceitação de credencial indevida | Aplicação confia somente no identificador | Autenticação e verificação no servidor |
+| Alteração indevida do trailer do setor | Disponibilidade | Bloqueio ou indisponibilidade | Escrita permitida no bloco de controle | Personalização controlada e cópia de segurança |
 
 ## 3.7 Síntese dos trabalhos relacionados
 
 | Autor(es) e ano | Objeto | Método | Principal contribuição | Limitação | Relação com este TCC |
 |---|---|---|---|---|---|
-| [PREENCHER] | [PREENCHER] | [PREENCHER] | [PREENCHER] | [PREENCHER] | [PREENCHER] |
+| Garcia et al. (2009) | MIFARE Classic | Ataques com interação sem fio com o cartão | Explora paridade e autenticação aninhada | Depende das precondições e da revisão da amostra | Fundamenta os ensaios controlados planejados |
 
 > Priorizar artigos científicos originais e documentação do fabricante. Usar páginas informais apenas como apoio, nunca como única evidência de uma afirmação técnica central.
 
@@ -318,12 +318,12 @@ Esta pesquisa é de natureza aplicada, pois busca produzir conhecimento útil à
 Informar:
 
 - bases consultadas: [IEEE Xplore, ACM Digital Library, Scopus, Google Scholar ou outras efetivamente utilizadas];
-- termos de busca, em português e inglês: [PREENCHER];
-- período coberto pela busca: [PREENCHER];
-- data da última busca: [PREENCHER];
-- critérios de inclusão e exclusão: [PREENCHER];
-- procedimento para remoção de duplicatas e seleção: [PREENCHER];
-- quantidade de documentos localizados, excluídos e analisados: [PREENCHER].
+- termos de busca, em português e inglês: “MIFARE Classic security”, “Crypto1 cryptanalysis”, “RFID security”, “segurança MIFARE Classic” e combinações;
+- período coberto pela busca: publicações centrais de 2008 a 2024, com obras de base anteriores quando pertinentes;
+- data da última busca: não registrada nesta versão do texto-base;
+- critérios de inclusão e exclusão: incluir artigos originais, datasheets, normas e guias técnicos pertinentes; excluir materiais sem procedência verificável ou que apenas reproduzam resultados;
+- procedimento para remoção de duplicatas e seleção: seleção narrativa por relevância, sem protocolo sistemático de deduplicação;
+- quantidade de documentos localizados, excluídos e analisados: não quantificada, pois não foi realizada revisão sistemática.
 
 > Se não houver protocolo sistemático, denominar o procedimento “revisão narrativa” ou “revisão bibliográfica”, e não “revisão sistemática”.
 
@@ -342,9 +342,9 @@ O modelo de ameaça deve explicitar:
 | Item | Identificação e versão | Finalidade | Origem/autorização |
 |---|---|---|---|
 | Cartão de teste | [MODELO/REVISÃO] | Alvo controlado | Propriedade do pesquisador |
-| Leitor | [MODELO/FIRMWARE] | Comunicação com o cartão | [PREENCHER] |
-| Computador | [SO/HARDWARE RELEVANTE] | Execução e registro | [PREENCHER] |
-| Software | [NOME/VERSÃO] | Ensaio autorizado | [PREENCHER] |
+| Leitor | Proxmark3 RDV4 (proposto) | Comunicação com o cartão | Propriedade ou autorização a confirmar |
+| Computador | Notebook x86-64 com Ubuntu 24.04 LTS (proposto) | Execução e registro | Equipamento próprio ou autorizado, a confirmar |
+| Software | Cliente Proxmark3 (proposto) | Ensaio autorizado | Versão e origem a registrar antes do teste |
 
 > Fotografar ou diagramar a bancada. Registrar versões, configurações e identificadores necessários à reprodutibilidade, removendo dados que exponham credenciais reais.
 
@@ -358,14 +358,14 @@ Para cada experimento, utilizar a ficha abaixo.
 - **Fundamentação:** [fontes que descrevem o fenômeno].
 - **Hipótese operacional:** [resultado esperado].
 - **Pré-condições:** [cartão, configuração, chave de teste e acesso necessário].
-- **Variáveis controladas:** [PREENCHER].
+- **Variáveis controladas:** modelo e revisão do cartão, chaves de teste, configuração inicial e distância de leitura.
 - **Variáveis observadas:** [tempo, sucesso, integridade dos dados etc.].
 - **Procedimento:** [sequência reprodutível no laboratório, sem referência a sistemas de terceiros].
-- **Critério de sucesso:** [PREENCHER].
-- **Quantidade de repetições:** [PREENCHER e justificar].
+- **Critério de sucesso:** resultado observável definido para o ensaio e confirmado por evidência independente, como leitura autorizada de um bloco de teste.
+- **Quantidade de repetições:** três por cenário como plano inicial; revisar a quantidade conforme duração e estabilidade da bancada.
 - **Forma de registro:** [logs, capturas de tela, tabela, hash dos artefatos].
 - **Procedimento de restauração:** [como devolver o cartão de teste ao estado inicial].
-- **Risco e contenção:** [PREENCHER].
+- **Risco e contenção:** alteração acidental do cartão de teste; manter imagem de referência e isolar a bancada de sistemas reais.
 
 ## 4.7 Coleta e análise dos dados
 
@@ -402,7 +402,7 @@ Nenhum ensaio será conduzido contra cartões, leitores, redes ou sistemas de te
 
 | Repetição | Condição inicial | Resultado | Tempo | Evidência | Observação |
 |---|---|---|---|---|---|
-| 1 | [PREENCHER] | [PREENCHER] | [PREENCHER] | [ARTEFATO] | [PREENCHER] |
+| 1 | Cartão de teste ainda não caracterizado | Não executado no TCC 1 | — | — | Registro reservado para o TCC 2 |
 
 **Interpretação.** [Explicar o que o resultado permite concluir e, igualmente, o que ele não permite concluir.]
 
@@ -469,14 +469,16 @@ A seleção não deve se limitar ao nome do produto. Considerar:
 
 ## 6.3 Plano de migração
 
+Os responsáveis abaixo são papéis hipotéticos de uma implantação, não pessoas ou equipes já designadas.
+
 | Etapa | Ação | Responsável | Risco tratado | Evidência de conclusão |
 |---|---|---|---|---|
-| Inventário | Mapear cartões, leitores, chaves e integrações | [PREENCHER] | Ativos desconhecidos | Inventário aprovado |
-| Priorização | Classificar aplicações por impacto | [PREENCHER] | Migração sem foco | Matriz de risco |
-| Piloto | Validar tecnologia e integrações | [PREENCHER] | Incompatibilidade | Relatório do piloto |
-| Coexistência | Operar transição com prazo definido | [PREENCHER] | Interrupção | Plano de transição |
-| Substituição | Trocar credenciais e leitores | [PREENCHER] | Legado vulnerável | Aceite técnico |
-| Desativação | Revogar chaves e retirar o legado | [PREENCHER] | Retorno indevido | Termo de desativação |
+| Inventário | Mapear cartões, leitores, chaves e integrações | Equipe de infraestrutura da instituição | Ativos desconhecidos | Inventário aprovado |
+| Priorização | Classificar aplicações por impacto | Gestão de riscos e segurança | Migração sem foco | Matriz de risco |
+| Piloto | Validar tecnologia e integrações | Equipe técnica e fornecedor | Incompatibilidade | Relatório do piloto |
+| Coexistência | Operar transição com prazo definido | Coordenação do projeto | Interrupção | Plano de transição |
+| Substituição | Trocar credenciais e leitores | Equipe de operação | Legado vulnerável | Aceite técnico |
+| Desativação | Revogar chaves e retirar o legado | Administração de chaves | Retorno indevido | Termo de desativação |
 
 ## 6.4 Matriz de recomendações
 
@@ -491,11 +493,11 @@ A seleção não deve se limitar ao nome do produto. Considerar:
 
 # 7 CONCLUSÃO
 
-Este trabalho teve como objetivo analisar as vulnerabilidades de segurança do MIFARE Classic e suas implicações práticas, bem como propor medidas de mitigação e diretrizes de migração. Para isso, foram estudados os fundamentos de RFID, a arquitetura do cartão, o processo de autenticação e a cifra Crypto1; em seguida, as fragilidades documentadas foram relacionadas a demonstrações realizadas em ambiente controlado.
+Este trabalho teve como objetivo analisar as vulnerabilidades de segurança do MIFARE Classic e suas implicações práticas, bem como propor medidas de mitigação e diretrizes de migração. Para isso, foram estudados os fundamentos de RFID, a arquitetura do cartão, o processo de autenticação e a cifra Crypto1; em seguida, as fragilidades documentadas foram relacionadas ao planejamento de demonstrações em ambiente controlado.
 
-**[RESULTADO: responder diretamente ao problema de pesquisa, sintetizando quais vulnerabilidades se mostraram relevantes, sob quais condições e com quais impactos.]** Os achados indicam que **[PREENCHER]**, enquanto os controles **[PREENCHER]** reduzem **[PREENCHER]**, mas não eliminam **[PREENCHER]**.
+**[RESULTADO: responder diretamente ao problema de pesquisa após os ensaios.]** A revisão bibliográfica indica que **fragilidades do Crypto1, do protocolo e da gestão de chaves podem afetar a segurança sob precondições distintas**, enquanto os controles **de validação na retaguarda e gestão de chaves** reduzem **o alcance e o impacto de certos cenários**, mas não eliminam **as limitações estruturais do Crypto1**.
 
-Conclui-se que **[PREENCHER somente após a análise]**. Para sistemas que não possam ser substituídos imediatamente, recomenda-se **[SÍNTESE DAS MEDIDAS PRIORITÁRIAS]**. A migração deve ser orientada por análise de risco e considerar toda a arquitetura, e não apenas a troca do cartão.
+Uma conclusão experimental depende da análise dos ensaios no TCC 2. Para sistemas que não possam ser substituídos imediatamente, recomenda-se **inventariar ativos, eliminar chaves padrão, reforçar a validação na retaguarda e planejar a migração**. A migração deve ser orientada por análise de risco e considerar toda a arquitetura, e não apenas a troca do cartão.
 
 As principais limitações da pesquisa foram **[AMOSTRA, VERSÕES, ESCOPO E RESTRIÇÕES EXPERIMENTAIS]**. Como trabalhos futuros, sugerem-se **[COMPARAÇÃO COM TECNOLOGIAS SUCESSORAS, AMPLIAÇÃO DA AMOSTRA, ANÁLISE DE RETAGUARDA OU OUTROS TÓPICOS REALMENTE DECORRENTES DOS RESULTADOS]**.
 
@@ -524,18 +526,18 @@ As principais limitações da pesquisa foram **[AMOSTRA, VERSÕES, ESCOPO E REST
 
 | Campo | Registro |
 |---|---|
-| Identificador do experimento | [PREENCHER] |
-| Data e hora | [PREENCHER] |
-| Responsável | [PREENCHER] |
-| Cartão e configuração | [PREENCHER] |
-| Leitor e firmware | [PREENCHER] |
-| Software e versão | [PREENCHER] |
-| Estado inicial | [PREENCHER] |
-| Procedimento executado | [PREENCHER] |
-| Resultado observado | [PREENCHER] |
-| Duração | [PREENCHER] |
-| Evidências associadas | [PREENCHER] |
-| Estado após restauração | [PREENCHER] |
+| Identificador do experimento | Exemplo de código: E1-R01 |
+| Data e hora | Não executado no TCC 1 |
+| Responsável | Pedro Guilherme Leal de Araujo (proposto) |
+| Cartão e configuração | Classic EV1 1K com dados sintéticos (proposto) |
+| Leitor e firmware | Proxmark3 RDV4; firmware a registrar (proposto) |
+| Software e versão | Cliente Proxmark3; versão a registrar (proposto) |
+| Estado inicial | Imagem de referência a coletar antes do ensaio |
+| Procedimento executado | Não executado no TCC 1 |
+| Resultado observado | Não executado no TCC 1 |
+| Duração | Não medida |
+| Evidências associadas | Nenhuma; ensaio pendente |
+| Estado após restauração | Não aplicável antes da execução |
 
 # ANEXO A — DOCUMENTOS DE AUTORIZAÇÃO
 

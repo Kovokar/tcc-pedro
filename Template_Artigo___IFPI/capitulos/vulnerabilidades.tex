@@ -4,9 +4,9 @@
 \section{Evolução pública da análise de segurança}
 
 
-O estudo público do MIFARE Classic avançou rapidamente a partir de 2008. Essa evolução não representa o surgimento das falhas naquele ano, mas o momento em que pesquisadores documentaram e demonstraram propriedades já presentes no desenho. A distinção é importante: uma vulnerabilidade pode permanecer desconhecida durante anos sem que sua exploração seja impossível.
+O estudo público do MIFARE Classic avançou rapidamente a partir de 2008. Aquele ano marcou a documentação e a demonstração pública de propriedades já presentes no desenho do cartão. A distinção é importante: uma vulnerabilidade pode permanecer desconhecida durante anos sem que sua exploração seja impossível.
 
-O trabalho de \citeonline{gans2008} apresentou uma análise prática da arquitetura e do protocolo. Ao explorar o gerador pseudoaleatório e propriedades de uma cifra de fluxo maleável, os autores mostraram leitura e modificação de memória sob precondições determinadas. A contribuição é relevante porque conecta uma fraqueza protocolar a consequências observáveis, em vez de limitar-se à avaliação abstrata do tamanho da chave. Na nomenclatura operacional posterior, \textit{Darkside} designa a recuperação de uma primeira chave sem outra chave previamente conhecida, explorando respostas de erro (NAK), paridade e a previsibilidade do gerador em cartões vulneráveis \cite{mfcuk}. Essa denominação não é usada como título do método no artigo de 2008: os mecanismos e as precondições específicos devem ser distinguidos.
+A análise prática conduzida por \citeonline{gans2008} examinou a arquitetura e o protocolo. Ao explorar o gerador pseudoaleatório e propriedades de uma cifra de fluxo maleável, os autores demonstraram que era possível ler e modificar a memória sob determinadas precondições. A contribuição é relevante porque conecta uma fraqueza protocolar a consequências observáveis, em vez de limitar-se à avaliação abstrata do tamanho da chave. Na nomenclatura operacional posterior, \textit{Darkside} designa a recuperação de uma primeira chave sem outra chave previamente conhecida, explorando respostas de erro (NAK), paridade e a previsibilidade do gerador em cartões vulneráveis \cite{mfcuk}. Essa denominação não é usada como título do método no artigo de 2008: os mecanismos e as precondições específicos devem ser distinguidos.
 
 \citeonline{nohl2008} reconstruíram o Crypto1 por engenharia reversa do circuito. O resultado enfraqueceu a suposição de que um algoritmo implementado apenas em hardware permaneceria desconhecido devido ao custo. A partir da reconstrução, a comunidade científica pôde examinar a estrutura da cifra, testar hipóteses e desenvolver criptoanálises reproduzíveis. O episódio exemplifica o princípio de que a segurança deve depender da proteção das chaves, e não do segredo do algoritmo.
 
@@ -38,7 +38,7 @@ O Quadro~\ref{qua:3} sintetiza as contribuições dos estudos revisados.
 \endfoot
 \bottomrule
 \endlastfoot
-2008 & de Koning Gans, Hoepman e Garcia & Ataque prático associado ao PRNG e à maleabilidade & Relaciona protocolo a leitura e modificação sob condições definidas \\
+2008 & de Koning Gans, Hoepman e Garcia & Ataque prático associado ao PRNG e à maleabilidade & Relaciona o protocolo à leitura e à modificação da memória sob condições definidas \\
 2008 & Nohl et al. & Engenharia reversa do Crypto1 & Permite análise pública do algoritmo proprietário \\
 2008 & Garcia et al. & Descrição e criptoanálise abrangentes & Fundamenta recuperação de chaves e análise de sessões \\
 2009 & Garcia et al. & Ataques com interação apenas com o cartão; \textit{Nested Attack} & Amplia o modelo de ameaça \\
@@ -53,7 +53,7 @@ O Quadro~\ref{qua:3} sintetiza as contribuições dos estudos revisados.
 
 Algoritmos proprietários não são necessariamente inseguros apenas porque não são públicos. O problema aparece quando o segredo do desenho é tratado como barreira indispensável. Um produto distribuído em grande escala coloca implementações físicas à disposição de pesquisadores e potenciais adversários. Circuitos podem ser fotografados, sinais podem ser observados e respostas podem ser comparadas. O tempo necessário para reconstrução pode variar, mas não existe garantia de sigilo permanente.
 
-\citeonline{nohl2008} combinaram análise de imagens do circuito e comportamento do protocolo para reconstruir o componente criptográfico. A importância do método vai além do MIFARE Classic: demonstra que restrições de custo e complexidade podem ser superadas e que a revisão independente precisa ser considerada no projeto. Depois que o Crypto1 se tornou conhecido, a análise deixou de depender de inferências incompletas de entrada e saída e passou a explorar diretamente suas funções.
+\citeonline{nohl2008} combinaram a análise de imagens do circuito com a análise do comportamento do protocolo para reconstruir o componente criptográfico. A importância do método vai além do MIFARE Classic: demonstra que restrições de custo e complexidade podem ser superadas e que a revisão independente precisa ser considerada no projeto. Depois que o Crypto1 se tornou conhecido, a análise deixou de depender de inferências incompletas de entrada e saída e passou a explorar diretamente suas funções.
 
 Para este trabalho, ``segurança por obscuridade'' será usada em sentido restrito: dependência da não divulgação do algoritmo para manter as garantias. Não se pretende afirmar que todo detalhe interno de um sistema precise ser publicado, nem que documentação pública elimine a necessidade de proteger configurações. Chaves, credenciais administrativas e dados pessoais continuam secretos. O que deve permanecer seguro mesmo após divulgação é a arquitetura criptográfica, desde que as chaves permaneçam protegidas.
 
@@ -62,16 +62,16 @@ Para este trabalho, ``segurança por obscuridade'' será usada em sentido restri
 
 Uma chave de 48 bits já oferece margem limitada quando comparada a padrões contemporâneos. Entretanto, os estudos mostram que avaliar apenas $2^{48}$ possibilidades não descreve a segurança efetiva. Relações internas da cifra, informação conhecida do protocolo, vieses e estados observáveis permitem estratégias que evitam percorrer todo o espaço de maneira ingênua \cite{nohl2008,garcia2008}.
 
-Como cifra de fluxo, o Crypto1 gera uma sequência combinada com o texto. Cifras dessa classe são sensíveis a reutilização de fluxo e maleabilidade quando não acompanhadas de autenticação robusta da mensagem. A maleabilidade significa que alterações controladas no texto cifrado podem produzir alterações relacionadas no texto claro, ainda que o agente não conheça inicialmente todo o conteúdo. \citeonline{gans2008} exploraram essa propriedade em conjunto com fraquezas do protocolo.
+Como cifra de fluxo, o Crypto1 gera uma sequência combinada com o texto. Cifras dessa classe são sensíveis à reutilização do fluxo e à maleabilidade quando não acompanhadas de autenticação robusta da mensagem. A maleabilidade significa que alterações controladas no texto cifrado podem produzir alterações relacionadas no texto claro, ainda que o agente não conheça inicialmente todo o conteúdo. No ataque descrito por \citeonline{gans2008}, essa propriedade foi explorada em conjunto com fraquezas do protocolo.
 
 \citeonline{garcia2008} descrevem funções e relações que sustentam ataques mais amplos, inclusive análise de sessões capturadas. \citeonline{meijer2015} demonstram que, mesmo com melhoria da aleatoriedade em variantes endurecidas, características da cifra e da autenticação continuam permitindo redução significativa do problema sob certas precondições.
 
-Esses resultados justificam classificar a fragilidade do Crypto1 como estrutural, não somente operacional. Alterar uma chave padrão por outra aleatória é necessário para evitar ataques triviais, mas não transforma o algoritmo em mecanismo moderno. De modo semelhante, melhorar o PRNG remove ou dificulta técnicas dependentes da previsibilidade, porém não corrige todas as relações exploráveis da cifra.
+Esses resultados justificam classificar a fragilidade do Crypto1 como estrutural, não somente operacional. Substituir uma chave padrão por outra aleatória é necessário para evitar ataques triviais, mas não transforma o algoritmo em mecanismo moderno. De modo semelhante, melhorar o PRNG remove ou dificulta técnicas dependentes da previsibilidade, porém não corrige todas as relações exploráveis da cifra.
 
 \section{Aleatoriedade e autenticação}
 
 
-Desafios aleatórios, frequentemente chamados \textit{nonces}, são usados para impedir que uma transação anterior possa ser repetida como prova atual. Se o cartão produz valores previsíveis ou repetidos, o agente pode antecipar estados, alinhar observações ou reaproveitar material obtido anteriormente. \citeonline{gans2008} exploraram fraquezas do gerador do MIFARE Classic para obter sequência de chave e analisar memória.
+Desafios aleatórios, frequentemente chamados \textit{nonces}, são usados para impedir que uma transação anterior possa ser repetida como prova atual. Se o cartão produz valores previsíveis ou repetidos, o agente pode antecipar estados, alinhar observações ou reaproveitar material obtido anteriormente. Ao explorar fraquezas do gerador do MIFARE Classic, \citeonline{gans2008} obtiveram a sequência de chave e analisaram a memória.
 
 É necessário, entretanto, evitar duas generalizações. Primeiro, versões diferentes podem utilizar geradores com comportamento distinto. Segundo, corrigir o gerador não torna automaticamente seguro o restante do protocolo. \citeonline{meijer2015} analisaram cartões com aleatoriedade endurecida e construíram um ataque que depende de outras características. Por isso, cada experimento deve registrar modelo, revisão e comportamento da amostra, em vez de presumir que ``todo MIFARE Classic usa o mesmo nonce fraco''.
 
@@ -80,11 +80,11 @@ Também não se deve chamar qualquer ataque de repetição. Um \textit{replay} e
 \section{Paridade, autenticação aninhada e vazamento de informação}
 
 
-Protocolos possuem informações auxiliares destinadas a detecção de erros e sincronização. Se essas informações forem calculadas ou protegidas de modo inadequado, podem funcionar como canal lateral. \citeonline{garcia2009} estudaram o tratamento dos bits de paridade pelo MIFARE Classic e mostraram como respostas observáveis ajudam a testar hipóteses sobre o estado criptográfico.
+Protocolos possuem informações auxiliares destinadas à detecção de erros e à sincronização. Se essas informações forem calculadas ou protegidas de modo inadequado, podem funcionar como canal lateral. \citeonline{garcia2009} estudaram o tratamento dos bits de paridade pelo MIFARE Classic e mostraram como respostas observáveis ajudam a testar hipóteses sobre o estado criptográfico.
 
-A autenticação aninhada ocorre quando, após autenticar um setor, o leitor inicia autenticação em outro contexto sob comunicação já cifrada. Informações conhecidas ou previsíveis nessa transição podem ser aproveitadas para recuperar outras chaves. Esse é o princípio do \textit{Nested Attack}: a chave inicialmente conhecida permite autenticar um setor e investigar chaves de outros setores \cite{garcia2009}. O impacto é ampliado em instalações que usam uma chave conhecida ou padrão em algum setor, pois esse ponto inicial pode auxiliar a expansão para setores adicionais.
+A autenticação aninhada ocorre quando, após autenticar um setor, o leitor inicia autenticação em outro contexto sob comunicação já cifrada. Informações conhecidas ou previsíveis nessa transição podem ser aproveitadas para recuperar outras chaves. Esse é o princípio do \textit{Nested Attack}: a chave inicialmente conhecida permite autenticar um setor e investigar chaves de outros setores \cite{garcia2009}. O impacto é maior em instalações que usam uma chave conhecida ou padrão em algum setor, pois essa chave pode facilitar a recuperação das chaves de outros setores.
 
-No ecossistema aberto da biblioteca \textit{libnfc}, os utilitários \textit{mfcuk} e \textit{mfoc} tornaram essas distinções relevantes para auditorias de laboratório: o primeiro documenta a recuperação \textit{Darkside} de uma chave inicial, e o segundo implementa uma variante \textit{offline nested} que requer uma chave conhecida \cite{libnfc,mfcuk,mfoc}. São referências históricas de implementação, não evidência de que os ataques já tenham sido executados nesta pesquisa. Para cartões com gerador endurecido, a técnica \textit{Hardnested Attack} constitui uma classe distinta e também exige explicitar a chave inicial conhecida \cite{meijer2015}.
+No ecossistema aberto da biblioteca \textit{libnfc}, os utilitários \textit{mfcuk} e \textit{mfoc} tornaram essas distinções relevantes para auditorias de laboratório: o primeiro documenta a recuperação \textit{Darkside} de uma chave inicial. O segundo implementa uma variante \textit{offline nested} que requer uma chave conhecida \cite{libnfc,mfcuk,mfoc}. São referências históricas de implementação, não evidência de que os ataques já tenham sido executados nesta pesquisa. Para cartões com gerador endurecido, a técnica \textit{Hardnested Attack} constitui uma classe distinta e também exige explicitar a chave inicial conhecida \cite{meijer2015}.
 
 Para o modelo de ameaça, isso significa que ``conhecimento de uma chave'' precisa ser especificado. A chave pode ter sido fornecida pelo proprietário da bancada, ser deliberadamente padrão, pertencer a um setor de teste ou resultar de etapa anterior. Sem essa informação, tempos e resultados de recuperação não são comparáveis.
 
@@ -93,9 +93,9 @@ Para o modelo de ameaça, isso significa que ``conhecimento de uma chave'' preci
 
 Falhas de gestão não são propriedades obrigatórias do MIFARE Classic, mas podem agravar sua exposição. Chaves divulgadas como padrão são úteis na fabricação e no desenvolvimento, porém não devem permanecer em produção. Se um setor aceita uma chave amplamente conhecida, qualquer pessoa com equipamento compatível pode tentar autenticar sem explorar o Crypto1. Esse cenário deve ser classificado como falha de configuração, não como resultado de criptoanálise.
 
-Reutilizar a mesma chave em todos os cartões cria um domínio de comprometimento amplo. Uma chave obtida em uma amostra pode ser testada em outras credenciais. A documentação de segurança sistêmica da NXP utiliza justamente o exemplo de chaves iguais em toda uma instalação para demonstrar como o comprometimento pode escalar \cite{nxpsystem}. Diversificação limita esse efeito ao associar chaves diferentes a cada cartão ou aplicação.
+Reutilizar a mesma chave em todos os cartões cria um domínio de comprometimento amplo. Uma chave obtida em uma amostra pode ser testada em outras credenciais. A documentação de segurança sistêmica da NXP utiliza justamente o exemplo de chaves iguais em toda uma instalação para demonstrar como o comprometimento pode escalar \cite{nxpsystem}. A diversificação limita esse efeito ao associar chaves diferentes a cada cartão ou aplicação.
 
-A diversificação precisa ser acompanhada de proteção da chave mestre. Se leitores distribuídos armazenam o segredo mestre sem proteção, o furto de um terminal pode expor toda a base. Módulos seguros, separação de papéis, renovação e inventário reduzem esse risco. O NIST SP 800-57 apresenta o gerenciamento de chaves como ciclo de vida, incluindo geração, armazenamento, uso, substituição e tratamento de comprometimento \cite{barker2020}.
+A diversificação precisa ser acompanhada de proteção da chave-mestra. Se leitores distribuídos armazenam o segredo mestre sem proteção, o furto de um terminal pode expor toda a base. Módulos seguros, separação de papéis, renovação e inventário reduzem esse risco. O NIST SP 800-57 apresenta o gerenciamento de chaves como um ciclo de vida, incluindo geração, armazenamento, uso, substituição e tratamento de comprometimento \cite{barker2020}.
 
 No Classic, controles de gestão reduzem ataques oportunistas e o alcance de uma chave comprometida, mas não eliminam a fragilidade estrutural da cifra. Essa limitação deve aparecer nas recomendações: diversificação é medida compensatória importante, não justificativa para manutenção indefinida da tecnologia.
 
@@ -117,14 +117,14 @@ O presente TCC não realizará retransmissão contra sistemas reais. A classe se
 \subsection{Recuperação de chaves}
 
 
-Recuperar uma chave permite autenticar e, conforme os bits de acesso, executar operações no setor associado. Os trabalhos revisados usam diferentes fontes de informação: comunicação capturada, fraqueza do PRNG, conhecimento de texto, paridade, autenticação aninhada ou relações do próprio Crypto1. Por isso, a expressão ``o ataque recupera a chave em determinado tempo'' só é academicamente útil se vier acompanhada de hardware, versão, precondição e etapa computacional medida.
+Recuperar uma chave permite autenticar-se e, conforme os bits de acesso, executar operações no setor associado. Os trabalhos revisados usam diferentes fontes de informação: comunicação capturada, fraqueza do PRNG, conhecimento de texto, paridade, autenticação aninhada ou relações do próprio Crypto1. Por isso, a expressão ``o ataque recupera a chave em determinado tempo'' só é academicamente útil se vier acompanhada de informações sobre o hardware, a versão, as precondições e a etapa computacional medida.
 
-A recuperação de uma chave não equivale necessariamente à recuperação de todas as chaves. Setores podem usar valores diferentes, e o ataque pode precisar de um ponto inicial. Também é necessário distinguir uma chave fornecida pelo experimento de uma chave efetivamente desconhecida pelo pesquisador durante a execução.
+A recuperação de uma chave não equivale necessariamente à recuperação de todas as chaves. Setores podem usar valores diferentes, e o ataque pode precisar de um ponto inicial. Também é necessário distinguir uma chave fornecida pelo experimento de uma chave efetivamente desconhecida do pesquisador durante a execução.
 
 \subsection{Força bruta e dicionário}
 
 
-Força bruta testa sistematicamente possibilidades do espaço de chave. Ataque de dicionário prioriza valores prováveis, padrões e chaves conhecidas. Ambos diferem de uma criptoanálise que reduz o espaço por propriedades matemáticas ou vazamentos do protocolo. No ambiente experimental, testar primeiro chaves padrão serve para identificar configuração; não demonstra quebra do Crypto1.
+Força bruta testa sistematicamente possibilidades do espaço de chave. O ataque de dicionário prioriza valores prováveis, padrões e chaves conhecidas. Ambos diferem de uma criptoanálise que reduz o espaço por propriedades matemáticas ou vazamentos do protocolo. No ambiente experimental, o teste inicial de chaves padrão serve para identificar a configuração do cartão. Para demonstrar uma quebra do Crypto1, é preciso apresentar evidências de criptoanálise.
 
 Essa distinção é relevante para recomendações. Substituir chaves padrão por valores aleatórios reduz a eficácia do dicionário, mas não impede técnicas que exploram o algoritmo e o protocolo. Da mesma forma, aumentar a capacidade computacional de busca não é a única evolução relevante desde a criação do cartão.
 
@@ -144,28 +144,28 @@ O Quadro~\ref{qua:4} sintetiza as relações entre fragilidades, consequências 
 \small
 \setlength{\LTpre}{\baselineskip}
 \setlength{\LTpost}{\baselineskip}
-\begin{longtable}{P{0.2000\dimexpr\linewidth-10\tabcolsep\relax}P{0.2000\dimexpr\linewidth-10\tabcolsep\relax}P{0.2000\dimexpr\linewidth-10\tabcolsep\relax}P{0.2000\dimexpr\linewidth-10\tabcolsep\relax}P{0.2000\dimexpr\linewidth-10\tabcolsep\relax}}
+\begin{longtable}{P{0.1900\dimexpr\linewidth-8\tabcolsep\relax}P{0.2300\dimexpr\linewidth-8\tabcolsep\relax}P{0.3400\dimexpr\linewidth-8\tabcolsep\relax}P{0.2400\dimexpr\linewidth-8\tabcolsep\relax}}
 \caption{Fragilidades e propriedades de segurança}\label{qua:4}\\
 \toprule
-\textbf{Fragilidade ou cenário} & \textbf{Propriedade afetada} & \textbf{Consequência possível} & \textbf{Condição relevante} & \textbf{Controle relacionado} \\
+\textbf{Cenário} & \textbf{Propriedade} & \textbf{Efeito e condição} & \textbf{Controle} \\
 \midrule
 \endfirsthead
-\multicolumn{5}{l}{\small Quadro \thetable{} --- continuação}\\
+\multicolumn{4}{l}{\small Quadro \thetable{} --- continuação}\\
 \toprule
-\textbf{Fragilidade ou cenário} & \textbf{Propriedade afetada} & \textbf{Consequência possível} & \textbf{Condição relevante} & \textbf{Controle relacionado} \\
+\textbf{Cenário} & \textbf{Propriedade} & \textbf{Efeito e condição} & \textbf{Controle} \\
 \midrule
 \endhead
 \midrule
-\multicolumn{5}{r}{\small Continua na próxima página.}\\
+\multicolumn{4}{r}{\small Continua na próxima página.}\\
 \endfoot
 \bottomrule
 \endlastfoot
-Chave de setor recuperada & Confiden\-cialidade & Leitura de blocos protegidos & Permissão de leitura para a chave & Diversificação e redução de dados sensíveis \\
-Maleabilidade e escrita autorizada pela chave & Integridade & Alteração de dados ou valores & Bits de acesso permitem escrita & MAC, validação na retaguarda e logs \\
-UID usado como credencial & Autenticidade & Aceitação de identificador reproduzido & Ausência de prova criptográfica & Autenticação forte e verificação no servidor \\
-Mesma chave em toda a base & Confiden\-cialidade e integridade & Escala do comprometimento & Reutilização sistêmica & Diversificação e proteção da chave mestre \\
-Ausência de revogação & Disponibilidade e controle de acesso & Persistência de credencial comprometida & Sistema não atualiza listas ou chaves & Bloqueio, expiração e renovação \\
-Alteração indevida de condições de acesso & Disponibilidade & Setor inacessível ou cartão inutilizável & Escrita no \textit{sector trailer} & Personalização controlada e cópia de segurança \\
+Chave de setor recuperada & Confidencialidade & Leitura de blocos protegidos, se a chave permite leitura & Diversificação e redução de dados sensíveis \\
+Maleabilidade e escrita com chave & Integridade & Alteração de dados, se os bits de acesso permitem escrita & MAC, validação na retaguarda e registros \\
+UID usado como credencial & Autenticidade & Identificador reproduzido aceito sem prova criptográfica & Autenticação forte e verificação no servidor \\
+Mesma chave em toda a base & Confidencialidade e integridade & Comprometimento de outros cartões por reutilização da chave & Diversificação e proteção da chave-mestra \\
+Ausência de revogação & Controle de acesso & Credencial comprometida permanece válida se não há atualização de listas ou chaves & Bloqueio, expiração e renovação \\
+Alteração das condições de acesso & Disponibilidade & Setor inacessível após escrita indevida no \textit{sector trailer} & Personalização controlada e cópia de segurança \\
 \end{longtable}
 \noindent\fontsize{10}{12}\selectfont Fonte: elaborado pelo autor a partir de \citeonline{nieles2017}, \citeonline{nist2012}, \citeonline{nxpsystem} e dos trabalhos de criptoanálise revisados.\par\addvspace{\baselineskip}
 \endgroup

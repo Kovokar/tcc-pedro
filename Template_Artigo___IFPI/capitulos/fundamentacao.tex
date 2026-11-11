@@ -11,7 +11,7 @@ RFID é uma forma de identificação automática baseada em comunicação por ra
 
 Um sistema RFID não se encerra na interface aérea. A etiqueta pode estar associada a uma pessoa ou objeto; o leitor converte sinais em comandos e respostas digitais; um controlador aplica regras locais; e uma retaguarda armazena cadastros, eventos e políticas. A utilidade surge da integração entre esses componentes. Pela mesma razão, a segurança precisa ser avaliada de ponta a ponta: proteger a transmissão não impede que um servidor aceite uma regra incorreta, e proteger o servidor não torna confiável uma credencial que possa ser reproduzida sem detecção.
 
-O alcance depende de frequência, potência, antenas, sensibilidade, ambiente e regulamentação. Assim, não é adequado estabelecer uma distância universal para ``RFID''. No caso de cartões de proximidade em alta frequência, a transferência de energia e dados ocorre tipicamente por acoplamento indutivo. A ISO/IEC 14443-2 especifica características do campo fornecido pelo dispositivo de acoplamento e da comunicação bidirecional com o cartão, sem determinar por si só toda a aplicação \cite{iso14443p2}.
+O alcance depende de frequência, potência, antenas, sensibilidade, ambiente e regulamentação. Assim, não é adequado estabelecer uma distância universal para ``RFID''. No caso de cartões de proximidade em alta frequência, a transferência de energia e de dados ocorre tipicamente por acoplamento indutivo. A ISO/IEC 14443-2 especifica características do campo fornecido pelo dispositivo de acoplamento e da comunicação bidirecional com o cartão, sem determinar por si só toda a aplicação \cite{iso14443p2}.
 
 \subsection{Componentes de um sistema RFID}
 
@@ -20,7 +20,7 @@ O primeiro componente é a etiqueta ou transponder. Ela contém uma antena e um 
 
 O segundo componente é o leitor, também denominado PCD no vocabulário das normas de cartões de proximidade. Ele gera o campo que alimenta o cartão passivo, inicia a seleção, envia comandos e interpreta respostas. Em uma instalação, o leitor pode executar parte da autenticação localmente ou encaminhar operações a um controlador. O lugar em que chaves são armazenadas é particularmente importante: uma chave protegida em módulo dedicado possui exposição diferente daquela gravada diretamente em software ou firmware sem proteção apropriada.
 
-A antena forma a interface física. Sua geometria e ajuste influenciam energia, distância e estabilidade da comunicação. Embora o alcance reduzido possa dificultar alguns cenários, proximidade não deve ser tratada como controle criptográfico. Pesquisas sobre ataques com interação sem fio demonstram que um agente capaz de aproximar equipamento compatível do cartão pode iniciar comunicação em determinadas condições \cite{garcia2009}.
+A antena forma a interface física. A geometria e o ajuste da antena influenciam a energia, a distância e a estabilidade da comunicação. Embora o alcance reduzido possa dificultar alguns cenários, a proximidade não deve ser tratada como controle criptográfico. Pesquisas sobre ataques com interação sem fio demonstram que um agente capaz de aproximar equipamento compatível do cartão pode iniciar comunicação em determinadas condições \cite{garcia2009}.
 
 O sistema de retaguarda completa a arquitetura. Ele pode manter saldo, direitos de acesso, histórico, listas de bloqueio, contadores e sinais de fraude. Quando todos os dados de negócio estão somente no cartão e são aceitos sem verificação adicional, a alteração da memória tende a produzir impacto direto. Quando a retaguarda conserva o estado autoritativo e verifica consistência, a mesma alteração pode ser rejeitada ou detectada. A decisão entre operação \textit{online} e \textit{offline} envolve disponibilidade, latência e custo, mas precisa aparecer explicitamente no modelo de ameaça.
 
@@ -29,7 +29,7 @@ O sistema de retaguarda completa a arquitetura. Ele pode manter saldo, direitos 
 
 Etiquetas passivas não possuem bateria para sustentar continuamente seus circuitos. Elas obtêm energia do campo gerado pelo leitor e respondem enquanto permanecem adequadamente acopladas. Essa característica reduz tamanho e manutenção e é compatível com cartões de uso cotidiano. MIFARE Classic é um dispositivo passivo de alta frequência, operando a 13,56 MHz \cite{nxp4k,nxp1k}.
 
-Etiquetas ativas possuem fonte própria e podem alcançar distâncias e funcionalidades diferentes, enquanto etiquetas semipassivas usam bateria para alimentar funções internas, mas ainda podem depender da interação do leitor para comunicação. Essas categorias ajudam a organizar o estudo de RFID, porém não determinam o nível de segurança. Um dispositivo ativo pode usar um protocolo fraco, e um dispositivo passivo pode implementar autenticação e mensageria robustas. Alimentação e segurança são dimensões distintas.
+Etiquetas ativas possuem fonte própria e podem alcançar distâncias e funcionalidades diferentes. As etiquetas semipassivas usam bateria para alimentar funções internas, mas ainda podem depender da interação com o leitor para se comunicar. Essas categorias ajudam a organizar o estudo de RFID, porém não determinam o nível de segurança. Um dispositivo ativo pode usar um protocolo fraco, e um dispositivo passivo pode implementar autenticação e mensageria robustas. Alimentação e segurança são dimensões distintas.
 
 \subsection{Frequências e padronização}
 
@@ -66,14 +66,14 @@ UHF & Frequências superiores e maior dependência de propagação & Retroespa\-
 \endgroup
 
 
-O conjunto ISO/IEC 14443 trata de cartões e objetos de proximidade. A Parte 2 descreve potência e sinal de radiofrequência; a Parte 3 cobre inicialização, formato inicial de quadros, seleção e anticolisão. A edição de 2018 da ISO/IEC 14443-3 aplica-se a dispositivos Type A e Type B e remete protocolos de camadas superiores à Parte 4 \cite{iso14443p3}. O MIFARE Classic implementa a interface e os procedimentos pertinentes até a camada descrita pela Parte 3, mas utiliza comandos e mecanismos próprios depois da seleção. Portanto, afirmar apenas ``compatível com ISO/IEC 14443'' sem indicar parte e tipo pode induzir à ideia incorreta de conformidade integral com a Parte 4.
+O conjunto ISO/IEC 14443 trata de cartões e objetos de proximidade. A Parte 2 descreve potência e sinal de radiofrequência; a Parte 3 cobre inicialização, formato inicial de quadros, seleção e anticolisão. A edição de 2018 da ISO/IEC 14443-3 aplica-se a dispositivos Type A e Type B e remete à Parte 4 para os protocolos de camadas superiores \cite{iso14443p3}. O MIFARE Classic implementa a interface e os procedimentos pertinentes até a camada descrita pela Parte 3, mas utiliza comandos e mecanismos próprios depois da seleção. Portanto, afirmar apenas ``compatível com ISO/IEC 14443'' sem indicar parte e tipo pode induzir à ideia incorreta de conformidade integral com a Parte 4.
 
 \subsection{Relação entre RFID e NFC}
 
 
-NFC é uma tecnologia de comunicação de curto alcance relacionada ao universo RFID, mas não é sinônimo de RFID. A ISO/IEC 18092:2023 define modos ativos e passivos para NFCIP-1, operando com acoplamento indutivo na frequência central de 13,56 MHz, além de modulação, codificação, taxas e procedimentos de inicialização \cite{iso18092}. RFID, por sua vez, inclui outros intervalos de frequência e arquiteturas que não pertencem ao NFC.
+NFC é uma tecnologia de comunicação de curto alcance relacionada ao universo RFID, mas não é sinônimo de RFID. A ISO/IEC 18092:2023 define os modos ativo e passivo do NFCIP-1, que utiliza acoplamento indutivo na frequência central de 13,56 MHz. A norma também especifica a modulação, a codificação, as taxas e os procedimentos de inicialização \cite{iso18092}. RFID, por sua vez, inclui outros intervalos de frequência e arquiteturas que não pertencem ao NFC.
 
-Um dispositivo móvel com NFC pode interagir com determinadas tecnologias de cartões quando possui hardware, modo de operação e software compatíveis. Essa possibilidade não significa suporte universal a todo cartão RFID nem acesso automático a áreas protegidas. No caso do MIFARE Classic, também existem limitações decorrentes do suporte do controlador NFC e da disponibilidade do protocolo proprietário. A diferenciação é relevante para que o texto não atribua a ``NFC'' vulnerabilidades específicas do Crypto1.
+Um dispositivo móvel com NFC pode interagir com determinadas tecnologias de cartões quando possui hardware, modo de operação e software compatíveis. Essa possibilidade não significa suporte universal a todo cartão RFID nem acesso automático a áreas protegidas. No caso do MIFARE Classic, também existem limitações decorrentes do suporte do controlador NFC e da disponibilidade do protocolo proprietário. A diferenciação é relevante para que o texto não atribua ao NFC vulnerabilidades específicas do Crypto1.
 
 \section{Fundamentos do MIFARE Classic}
 
@@ -81,24 +81,24 @@ Um dispositivo móvel com NFC pode interagir com determinadas tecnologias de car
 \subsection{Origem, variantes e aplicações}
 
 
-O MIFARE Classic foi concebido para transações rápidas e armazenamento setorizado em aplicações como bilhetagem e controle de acesso. O fabricante destaca o tempo reduzido de interação e a integração em aplicações de bilhetagem \cite{nxp4k,nxp1k}. A linha EV1 preserva a organização da família Classic e possui variantes de 1 kB e 4 kB \cite{nxp4k,nxp1k}.
+O MIFARE Classic foi concebido para transações rápidas e armazenamento setorizado em aplicações como bilhetagem e controle de acesso. O fabricante destaca o tempo reduzido de interação e a integração com aplicações de bilhetagem \cite{nxp4k,nxp1k}. A linha EV1 preserva a organização da família Classic e possui variantes de 1 kB e 4 kB \cite{nxp4k,nxp1k}.
 
 A designação MIFARE não deve ser usada como se correspondesse a um único mecanismo criptográfico. MIFARE Classic emprega Crypto1; MIFARE Plus pode operar em níveis legados e em níveis baseados em AES; MIFARE DESFire adota arquitetura e comandos diferentes e oferece mecanismos criptográficos públicos. Consequentemente, uma vulnerabilidade demonstrada contra o Classic não pode ser automaticamente atribuída às demais famílias.
 
 \subsection{Interface de comunicação e seleção}
 
 
-Quando um cartão passivo entra no campo, recebe energia e participa do procedimento de inicialização. O leitor identifica cartões presentes, resolve colisões e seleciona um PICC para comunicação. A ISO/IEC 14443-3 descreve o processo de seleção e os tamanhos de identificador usados em diferentes níveis de cascata \cite{iso14443p3}. A nota AN10927 da NXP detalha o tratamento de UIDs de 4, 7 e 10 bytes e sua relação com produtos MIFARE \cite{nxpuid}.
+Quando um cartão passivo entra no campo, recebe energia e participa do procedimento de inicialização. O leitor identifica cartões presentes, resolve colisões e seleciona um PICC para comunicação. A ISO/IEC 14443-3 descreve o processo de seleção e os tamanhos dos identificadores usados em diferentes níveis de cascata \cite{iso14443p3}. A nota AN10927 da NXP detalha o tratamento de UIDs de 4, 7 e 10 bytes e sua relação com produtos MIFARE \cite{nxpuid}.
 
 Após a seleção, o leitor envia comandos específicos do MIFARE Classic. Antes de ler ou escrever uma área protegida, deve autenticar-se no setor correspondente com uma das chaves autorizadas. O fluxo pode ser representado da seguinte forma:
 
 \begin{enumerate}
 \item o leitor produz o campo e detecta cartões;
-\item leitor e cartão executam inicialização e anticolisão;
+\item o leitor e o cartão executam a inicialização e a anticolisão;
 \item o leitor seleciona um cartão;
-\item o leitor solicita autenticação em um setor, usando chave A ou B;
+\item o leitor solicita a autenticação em um setor usando a chave A ou B;
 \item cartão e leitor trocam desafios e respostas associados ao Crypto1;
-\item após autenticação, comandos permitidos são executados no setor;
+\item após a autenticação, os comandos permitidos são executados no setor;
 \item uma nova autenticação pode ser necessária para outro setor ou contexto.
 \end{enumerate}
 
@@ -143,12 +143,12 @@ Bloco final do setor & \textit{Sector trailer} & \textit{Sector trailer} \\
 \endgroup
 
 
-A capacidade nominal não corresponde integralmente a dados livres para a aplicação. Blocos de fabricante e \textit{sector trailers} possuem funções específicas, e as condições de acesso podem restringir leitura ou escrita. Essa distinção deve aparecer quando o texto comparar capacidade anunciada e espaço disponível ao usuário.
+A capacidade nominal não corresponde integralmente a dados livres para a aplicação. Blocos do fabricante e \textit{sector trailers} possuem funções específicas, e as condições de acesso podem restringir leitura ou escrita. Essa distinção deve aparecer quando o texto comparar capacidade anunciada e espaço disponível ao usuário.
 
 \subsection{Chaves A e B e condições de acesso}
 
 
-Cada setor dispõe de duas posições de chave, convencionalmente denominadas chave A e chave B. As condições de acesso definem quais operações são permitidas após autenticação com cada uma delas. Esse mecanismo possibilita separar papéis, como leitura em um contexto e atualização em outro. A existência de duas chaves, no entanto, não cria separação real se ambas forem iguais, previsíveis ou reutilizadas por toda a instalação.
+Cada setor dispõe de duas posições de chave, convencionalmente denominadas chave A e chave B. As condições de acesso definem quais operações são permitidas após autenticação com cada uma delas. Esse mecanismo possibilita separar papéis, como leitura em um contexto e atualização em outro. A existência de duas chaves, no entanto, não cria separação real se ambas forem iguais, previsíveis ou reutilizadas em toda a instalação.
 
 Os bits de acesso são armazenados de forma redundante no \textit{sector trailer}. Sua configuração determina permissões de leitura, escrita, incremento e decremento sobre blocos. Uma configuração incorreta pode expor operações além do pretendido ou tornar dados inacessíveis. Por isso, a segurança do setor depende tanto da resistência criptográfica quanto da personalização coerente do cartão \cite{nxp4k,nxp1k}.
 
@@ -159,23 +159,23 @@ Outro ponto é o domínio de comprometimento. Se todos os cartões e setores com
 
 UID é o identificador utilizado durante seleção e anticolisão. A documentação da NXP registra tamanhos de 4, 7 e 10 bytes previstos pelo procedimento e diferencia identificadores únicos, aleatórios e não únicos. A nota também explica que determinados identificadores de quatro bytes podem ser fixos, mas não únicos, ou reutilizados, de modo que um sistema não deve assumir unicidade em todos os casos \cite{nxpuid}.
 
-Mesmo quando um UID é único, unicidade não equivale a segredo. O identificador é transmitido para permitir que o leitor selecione o cartão e, portanto, não foi concebido como fator secreto de autenticação. Uma arquitetura que abre uma porta ou concede benefício apenas porque recebeu um valor de UID conhecido transforma um identificador em credencial copiável. O controle adequado deve empregar prova criptográfica e validações de contexto, respeitando o modelo de risco da aplicação.
+Mesmo quando um UID é único, a unicidade não torna o identificador secreto. O identificador é transmitido para permitir que o leitor selecione o cartão e, portanto, não foi concebido como fator secreto de autenticação. Uma arquitetura que abre uma porta ou concede benefício apenas porque recebeu um valor de UID conhecido transforma um identificador em credencial copiável. O controle adequado deve empregar prova criptográfica e validações de contexto, respeitando o modelo de risco da aplicação.
 
-O UID pode ser usado como um dos elementos de diversificação de chave, desde que o método criptográfico seja apropriado e a chave mestre permaneça protegida. Nesse caso, o identificador não precisa ser secreto: a segurança deriva da chave mestre e da função de derivação. Essa diferença entre ``usar UID como credencial'' e ``usar UID como dado de diversificação'' deve ser mantida ao longo do trabalho.
+O UID pode ser usado como um dos elementos de diversificação de chave, desde que o método criptográfico seja apropriado e a chave-mestra permaneça protegida. Nesse caso, o identificador não precisa ser secreto: a segurança deriva da chave-mestra e da função de derivação. Essa diferença entre ``usar UID como credencial'' e ``usar UID como dado de diversificação'' deve ser mantida ao longo do trabalho.
 
 \subsection{Autenticação mútua}
 
 
 O objetivo declarado da autenticação é permitir que cartão e leitor verifiquem o conhecimento da chave do setor antes da operação protegida. O protocolo utiliza desafios e o estado do Crypto1 para produzir respostas. Em um desenho ideal, desafios imprevisíveis evitam que uma resposta observada anteriormente possa ser reutilizada diretamente. Também é necessário que a construção não revele material suficiente para deduzir o estado interno ou a chave.
 
-As pesquisas mostraram que a realização concreta desses objetivos é mais fraca do que a descrição abstrata sugere. \citeonline{gans2008} exploraram o gerador pseudoaleatório e a maleabilidade da cifra. \citeonline{garcia2009} demonstraram como características de paridade e autenticações aninhadas fornecem informação útil a ataques. Portanto, o seção de vulnerabilidades precisa analisar o protocolo implementado, e não concluir segurança apenas a partir do uso das expressões ``desafio'' ou ``autenticação mútua''.
+As pesquisas mostraram que a realização concreta desses objetivos é mais fraca do que a descrição abstrata sugere. No ataque descrito por \citeonline{gans2008}, foram explorados o gerador pseudoaleatório e a maleabilidade da cifra. \citeonline{garcia2009} demonstraram como características de paridade e autenticações aninhadas fornecem informação útil a ataques. Portanto, a seção de vulnerabilidades avalia a segurança a partir do protocolo implementado e do funcionamento de seus mecanismos de desafio e autenticação mútua.
 
 \subsection{A cifra Crypto1}
 
 
-Crypto1 é uma cifra de fluxo proprietária associada a uma chave de 48 bits. Cifras de fluxo geram uma sequência que é combinada com os dados, normalmente por operação XOR. Quando usadas corretamente, podem oferecer confidencialidade; porém, reutilização de fluxo, previsibilidade e ausência de proteção de integridade criam oportunidades de análise e manipulação.
+Crypto1 é uma cifra de fluxo proprietária associada a uma chave de 48 bits. Cifras de fluxo geram uma sequência que é combinada com os dados, normalmente por meio de uma operação XOR. Quando usadas corretamente, podem oferecer confidencialidade; porém, reutilização de fluxo, previsibilidade e ausência de proteção de integridade criam oportunidades de análise e manipulação.
 
-\citeonline{nohl2008} reconstruíram o algoritmo a partir de imagens do circuito e comportamento do protocolo. O trabalho mostrou que o tamanho nominal da chave não expressava toda a segurança efetiva, pois outras propriedades permitiam estratégias melhores que a busca exaustiva simples. \citeonline{garcia2008} apresentaram uma descrição aprofundada do Crypto1 e ataques relacionados à recuperação de chaves e à análise de comunicações.
+\citeonline{nohl2008} reconstruíram o algoritmo a partir de imagens do circuito e do comportamento do protocolo. O trabalho mostrou que o tamanho nominal da chave não expressava toda a segurança efetiva, pois outras propriedades permitiam estratégias melhores que a busca exaustiva simples. \citeonline{garcia2008} apresentaram uma descrição aprofundada do Crypto1 e ataques relacionados à recuperação de chaves e à análise de comunicações.
 
 Um elemento central é o registrador de deslocamento com realimentação linear, ou LFSR, combinado a uma função de filtragem não linear. A análise completa das equações ultrapassa o nível necessário para descrever o risco aplicado, mas alguns aspectos devem ser preservados: o estado possui relação com a chave e as entradas do protocolo; a saída não oferece a resistência esperada; e propriedades do protocolo fornecem informação que reduz o trabalho de recuperação. Assim, não é correto afirmar apenas que uma chave de 48 bits é fraca ``porque computadores ficaram mais rápidos''. A vulnerabilidade decorre da combinação entre espaço de chave, construção criptográfica, geração de desafios e protocolo.
 
@@ -187,25 +187,25 @@ Um elemento central é o registrador de deslocamento com realimentação linear,
 
 Segurança da informação busca proteger informações e sistemas contra acesso, uso, divulgação, modificação, interrupção ou destruição não autorizados. Confidencialidade, integridade e disponibilidade formam um conjunto clássico de propriedades para organizar objetivos e controles \cite{nieles2017}.
 
-No MIFARE Classic, confidencialidade pode ser afetada quando dados de um setor são lidos sem autorização. Integridade é comprometida quando blocos, valores ou condições são alterados de maneira não autorizada. Disponibilidade pode ser atingida se uma configuração ou escrita torna a credencial inutilizável ou se o sistema precisa suspender um serviço após comprometimento. A gravidade depende do conteúdo: ler um número de teste não produz o mesmo impacto que expor dados pessoais ou segredos operacionais.
+No MIFARE Classic, confidencialidade pode ser afetada quando dados de um setor são lidos sem autorização. Integridade é comprometida quando blocos, valores ou condições são alterados de maneira não autorizada. A disponibilidade pode ser afetada quando uma configuração ou uma operação de escrita torna a credencial inutilizável ou quando o sistema precisa suspender um serviço após um comprometimento. A gravidade depende do conteúdo: ler um número de teste não produz o mesmo impacto que expor dados pessoais ou segredos operacionais.
 
 \subsection{Autenticidade, autenticação e autorização}
 
 
 Autenticidade corresponde à confiança de que uma entidade ou informação é o que declara ser. Autenticação é o processo que produz essa confiança, enquanto autorização decide quais ações a entidade autenticada pode executar. Em um sistema de cartões, detectar um UID identifica um valor; autenticar uma chave comprova conhecimento de um segredo dentro dos limites do protocolo; autorizar uma passagem ou abertura de porta é decisão da aplicação.
 
-A separação revela duas falhas comuns. A primeira é usar o UID como se fosse autenticação. A segunda é presumir que toda entidade capaz de autenticar em um setor deva receber todo privilégio de negócio. Uma arquitetura robusta associa autenticação a regras, contexto, validade, estado e auditoria.
+A separação revela duas falhas comuns. A primeira é usar o UID como se fosse autenticação. A segunda é presumir que toda entidade capaz de se autenticar em um setor deva receber todos os privilégios de negócio. Uma arquitetura robusta associa autenticação a regras, contexto, validade, estado e auditoria.
 
 \subsection{Ameaça, vulnerabilidade, impacto e risco}
 
 
-Vulnerabilidade é uma fraqueza que pode ser explorada; ameaça é uma circunstância ou agente capaz de explorar uma fraqueza; impacto é a consequência adversa; e risco relaciona probabilidade e impacto no contexto analisado. O NIST SP 800-30 organiza avaliações a partir de fontes de ameaça, eventos, vulnerabilidades, condições predisponentes, probabilidade e impacto \cite{nist2012}.
+Vulnerabilidade é uma fraqueza que pode ser explorada; ameaça é uma circunstância ou um agente capaz de explorar uma fraqueza; impacto é a consequência adversa; e risco relaciona probabilidade e impacto no contexto analisado. O NIST SP 800-30 organiza avaliações a partir de fontes de ameaça, eventos, vulnerabilidades, condições predisponentes, probabilidade e impacto \cite{nist2012}.
 
 Aplicar essa estrutura impede que vulnerabilidade e risco sejam tratados como sinônimos. Crypto1 pode possuir uma vulnerabilidade conhecida, mas o risco para uma aplicação depende da capacidade exigida, dos ativos protegidos e dos controles existentes. Ao mesmo tempo, baixo impacto em um cartão de teste não reduz o impacto potencial em um sistema que associe a mesma falha a dinheiro, identidade ou acesso físico.
 
 \subsection{Gestão de chaves e defesa em profundidade}
 
 
-Criptografia depende da proteção das chaves durante geração, distribuição, armazenamento, uso, rotação, revogação e descarte. \citeonline{barker2020} reúne princípios gerais para gestão de material criptográfico e destaca que algoritmos e chaves precisam ser considerados dentro de um ciclo de vida. Em sistemas de cartões, também é necessário controlar quem personaliza credenciais, onde chaves mestres residem, como leitores recebem permissões e o que ocorre após suspeita de comprometimento.
+Criptografia depende da proteção das chaves durante geração, distribuição, armazenamento, uso, rotação, revogação e descarte. \citeonline{barker2020} reúne princípios gerais para gestão de material criptográfico e destaca que algoritmos e chaves precisam ser considerados dentro de um ciclo de vida. Em sistemas de cartões, também é necessário controlar quem personaliza credenciais, onde chaves-mestras residem, como leitores recebem permissões e o que ocorre após suspeita de comprometimento.
 
 Defesa em profundidade significa não depender de uma única barreira. Mesmo que um cartão utilize criptografia atual, a retaguarda deve detectar inconsistências e limitar privilégios. Em sentido inverso, bons controles de servidor reduzem consequências, mas não tornam desejável conservar indefinidamente um mecanismo criptográfico quebrado. O objetivo é combinar prevenção, detecção, contenção e recuperação.

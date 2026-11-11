@@ -4,9 +4,9 @@ Artigo adaptado de `../tcc-middle.md`, preservando o conteúdo relevante da vers
 
 ## Documento e edição
 
-O arquivo principal é **`documento.tex`**. O corpo do TCC 1, incluído por `estrutura/textual.tex`, compreende introdução, fundamentação teórica, vulnerabilidades e trabalhos relacionados e metodologia. Após a metodologia, a seção Pesquisa futura no TCC 2 reúne as atividades previstas para a próxima etapa. Os arquivos detalhados de planejamento experimental, mitigação, considerações finais e ficha de ensaios foram preservados para reaproveitamento no TCC 2, mas não são incluídos no PDF atual.
+O arquivo principal é **`documento.tex`**. O corpo do TCC 1, incluído por `estrutura/textual.tex`, compreende introdução, fundamentação teórica, vulnerabilidades e trabalhos relacionados, metodologia, pesquisa futura no TCC 2 e considerações parciais. Os arquivos detalhados de planejamento experimental, mitigação, considerações finais da pesquisa completa e ficha de ensaios foram preservados para reaproveitamento no TCC 2, mas não são incluídos no PDF atual.
 
-Os resumos estão em `pre-textual/`; as referências efetivamente citadas, em `bibliografia.bib`. Autor, título, curso e instituição foram transcritos do texto-base. Os metadados pessoais e acadêmicos são editados em `configuracoes/metadados.tex`.
+Os resumos estão em `pre-textual/`; as referências efetivamente citadas, em `bibliografia.bib`. Autor, título, curso e instituição foram transcritos do texto-base. Os metadados pessoais e acadêmicos são editados em `configuracoes/metadados.tex`. A folha de aprovação foi retirada do PDF de TCC 1 enquanto data e examinadores não estão definidos; o arquivo do modelo permanece disponível para a versão aprovada, conforme exigência institucional.
 
 O documento usa A4, Helvetica como aproximação à Arial, tamanho 12, espaçamento simples, recuo de 1,25 cm e margens superior/esquerda de 3 cm e inferior/direita de 2 cm. Os quadros usam fonte menor e podem continuar em outra página. O sumário está ativado após os resumos, enquanto as listas permanecem desativadas. A normalização segue as orientações locais do modelo; não foi realizada auditoria de conformidade com o manual vigente do IFPI.
 
@@ -54,4 +54,4 @@ As afirmações históricas dependentes da página genérica do Classic foram re
 
 ## Validação do recorte para TCC 1
 
-O PDF atual foi recompilado com latexmk, pdfLaTeX e BibTeX e contém 33 páginas, incluindo duas páginas de sumário após os resumos. O desenvolvimento possui quatro seções, seguidas de Pesquisa futura no TCC 2. Os capítulos detalhados posteriores à metodologia e o apêndice não entram nesta versão. Foram conferidos os arquivos incluídos, os resumos, as citações e as referências cruzadas. A compilação terminou sem erros, citações indefinidas ou texto ultrapassando as caixas; permanecem avisos da classe memoir sobre pacotes do template. Os ensaios não foram executados e a conformidade integral com o manual institucional não foi auditada.
+O PDF é recompilado com latexmk, pdfLaTeX e BibTeX. O desenvolvimento inclui quatro capítulos de fundamentação e método, pesquisa futura e considerações parciais. Os capítulos detalhados de resultados e recomendações finais da pesquisa completa e o apêndice não entram nesta versão. Os ensaios não foram executados e a conformidade integral com o manual institucional não foi auditada.

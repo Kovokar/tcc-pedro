@@ -4,21 +4,21 @@
 \section{Classificação da pesquisa}
 
 
-Quanto à natureza, a pesquisa é aplicada, pois utiliza conhecimento de criptografia, RFID e segurança para apoiar avaliação de risco e decisões em sistemas legados. Quanto aos objetivos, possui caráter exploratório e descritivo. É exploratória porque busca aumentar a compreensão do problema e organizar diferentes classes de vulnerabilidade; é descritiva porque registra arquitetura, precondições e resultados dos cenários selecionados \cite{prodanov2013}.
+Quanto à natureza, a pesquisa é aplicada, pois utiliza conhecimentos de criptografia, RFID e segurança para apoiar a avaliação de risco e a tomada de decisões em sistemas legados. Quanto aos objetivos, possui caráter exploratório e descritivo. É exploratória porque busca aumentar a compreensão do problema e organizar diferentes classes de vulnerabilidade; é descritiva porque registra arquitetura, precondições e resultados dos cenários selecionados \cite{prodanov2013}.
 
 A abordagem é predominantemente qualitativa, apoiada por medidas quantitativas. A interpretação qualitativa relacionará falhas, ativos, ameaças e controles. Tempos, quantidade de tentativas e taxa de sucesso serão registrados quando aplicáveis, mas não serão usados para produzir inferências estatísticas sobre toda a população de cartões. Os procedimentos previstos incluem pesquisa bibliográfica, pesquisa documental e experimento de laboratório. Nesta etapa do TCC 1, foram desenvolvidos o referencial e o planejamento metodológico; a execução experimental permanece prevista para a continuidade da pesquisa.
 
 \section{Revisão bibliográfica e documental}
 
 
-A revisão utiliza duas categorias de fonte. Fontes documentais primárias incluem datasheets, notas de aplicação do fabricante, normas ISO/IEC e guias do NIST. Elas sustentam características de produto, interface, terminologia e princípios de gestão. Fontes científicas primárias incluem os artigos que descrevem engenharia reversa e ataques contra o Crypto1. Trabalhos secundários podem apoiar localização e contexto, mas não devem substituir o artigo original em uma afirmação central.
+A revisão utiliza duas categorias de fonte. Fontes documentais primárias incluem datasheets, notas de aplicação do fabricante, normas ISO/IEC e guias do NIST. Elas sustentam características de produto, interface, terminologia e princípios de gestão. Fontes científicas primárias incluem os artigos que descrevem engenharia reversa e ataques contra o Crypto1. Trabalhos secundários podem ajudar a localizar e contextualizar as fontes, mas não devem substituir o artigo original em uma afirmação central.
 
 Foram definidos os seguintes termos de busca: ``MIFARE Classic security'', ``Crypto1 cryptanalysis'', ``MIFARE Classic practical attack'', ``MIFARE Classic hardened cards'', ``MIFARE Classic EV1 datasheet'', ``MIFARE UID'', ``RFID security'', ``ISO/IEC 14443'', ``MIFARE key diversification'' e combinações equivalentes em português. O levantamento preliminar reúne documentação oficial e publicações da NXP, ISO, NIST, USENIX, ACM, IEEE, Springer e repositórios dos autores. As afirmações técnicas foram associadas às informações verificadas nas fontes utilizadas.
 
-Foram incluídos documentos que atendem a ao menos um dos seguintes critérios:
+Foram incluídos documentos que atendem a pelo menos um dos seguintes critérios:
 
 \begin{itemize}
-\item descrevem tecnicamente o MIFARE Classic ou padrão diretamente relacionado;
+\item descrevem tecnicamente o MIFARE Classic ou um padrão diretamente relacionado;
 \item apresentam ataque original, engenharia reversa ou criptoanálise relevante;
 \item estabelecem conceitos de segurança, risco ou gestão de chaves usados no trabalho;
 \item documentam mecanismos de mitigação ou migração aplicáveis ao problema.
@@ -46,16 +46,16 @@ Foram excluídos textos sem autoria ou procedência verificável, páginas comer
 \section{Modelo de ameaça}
 
 
-O agente hipotético possui acesso físico temporário a um cartão de teste e equipamento de leitura compatível. Dependendo do cenário, pode observar uma comunicação produzida na própria bancada, conhecer uma chave deliberadamente fornecida ou interagir diretamente com o cartão. Essas capacidades serão declaradas em cada ensaio.
+O agente hipotético tem acesso físico temporário a um cartão de teste e a um equipamento de leitura compatível. Dependendo do cenário, pode observar uma comunicação produzida na própria bancada, conhecer uma chave deliberadamente fornecida ou interagir diretamente com o cartão. Essas capacidades serão declaradas em cada ensaio.
 
-Os ativos são: conteúdo dos blocos, chaves setoriais, integridade das condições de acesso, autenticidade da credencial, disponibilidade do cartão e decisões simuladas de autorização. O modelo considera como impactos leitura indevida, escrita não autorizada, expansão de comprometimento entre setores ou cartões, aceitação de identificador reproduzido e indisponibilidade causada por alteração de configuração.
+Os ativos são: conteúdo dos blocos, chaves setoriais, integridade das condições de acesso, autenticidade da credencial, disponibilidade do cartão e decisões simuladas de autorização. O modelo considera como impactos leitura indevida, escrita não autorizada, expansão do comprometimento entre setores ou cartões, aceitação de identificador reproduzido e indisponibilidade causada por alteração de configuração.
 
 Ficam fora do escopo o comprometimento do sistema operacional de leitores, a extração física de chave de módulos seguros, ataques à rede corporativa, engenharia social, violação de instalações e qualquer teste em infraestrutura de terceiros. Essa exclusão não indica que os cenários sejam irrelevantes; apenas delimita o que pode ser concluído a partir do experimento.
 
 \section{Ambiente experimental}
 
 
-A bancada será isolada de sistemas de acesso, transporte ou pagamento. Os cartões conterão dados sintéticos e valores sem utilidade externa. Os cartões e o leitor previstos serão adquiridos pelo pesquisador. O quadro a seguir apresenta uma configuração proposta; modelos, versões e aquisição deverão ser confirmados antes dos ensaios.
+A bancada será isolada de sistemas de acesso, transporte ou pagamento. Os cartões conterão dados sintéticos e valores sem utilidade externa. Os cartões e o leitor previstos serão adquiridos pelo pesquisador. O quadro a seguir apresenta uma configuração proposta; modelos, versões e aquisição deverão ser confirmados antes dos ensaios. Um cartão Classic 1K constitui a amostra mínima. A inclusão de um cartão de outra revisão é opcional. A caracterização dessa revisão determinará se o cartão pode ser tratado como endurecido.
 
 O Quadro~\ref{qua:6} sintetiza a configuração a definir para a bancada.
 
@@ -80,7 +80,7 @@ O Quadro~\ref{qua:6} sintetiza a configuração a definir para a bancada.
 \bottomrule
 \endlastfoot
 Cartão 1 & Classic EV1 1K (proposto) & Amostra MIFARE Classic 1K & Aquisição própria prevista \\
-Cartão 2 & Classic 1K de outra revisão (proposto) & Amostra alternativa/endurecida, se disponível & Aquisição própria prevista \\
+Cartão 2 & Classic 1K de outra revisão (opcional) & Comparação entre revisões, se houver outra amostra & Aquisição própria prevista \\
 Leitor & Proxmark3 RDV4 (proposto) & Comunicação e captura em bancada & Aquisição própria prevista \\
 Computador & Notebook x86-64 (proposto) & Execução e registro & Ambiente local isolado \\
 Sistema operacional & Ubuntu 24.04 LTS (proposto) & Plataforma de teste & Versão a registrar antes do ensaio \\
@@ -90,30 +90,39 @@ Software & Cliente Proxmark3 (proposto) & Leitura e ensaio autorizado & Versão 
 \endgroup
 
 
-Antes de cada execução, será criada uma imagem de referência da memória permitida, e os artefatos receberão identificação por experimento e repetição. Quando possível, hashes serão usados para demonstrar integridade dos arquivos de evidência. Depois do ensaio, o cartão será restaurado ao estado inicial ou separado para evitar uso acidental.
+Antes de cada execução, será criada uma imagem de referência da área de memória autorizada para o ensaio. Os artefatos serão identificados por experimento e repetição. Quando possível, hashes serão usados para demonstrar integridade dos arquivos de evidência. Depois do ensaio, o cartão será restaurado ao estado inicial ou separado para evitar uso acidental.
+
+\section{Seleção dos cenários e repetições}
+
+Cada cenário será associado a uma hipótese observável antes da coleta. A caracterização inicial registrará o modelo, a revisão identificável, o comportamento do gerador de desafios, as chaves configuradas e a compatibilidade do leitor com a amostra. A exposição por chave padrão será testada separadamente da recuperação criptográfica, com um setor de comparação configurado com chave não padrão. Na recuperação controlada, a chave-alvo será conhecida pelo pesquisador para validação independente, mas não será fornecida ao procedimento que pretende recuperá-la; uma chave de outro setor somente será disponibilizada quando a técnica a exigir.
+
+A seleção da técnica dependerá das precondições observadas: a abordagem \textit{Nested Attack} pressupõe uma chave inicial conhecida e um cartão compatível; \textit{Hardnested Attack} pressupõe uma chave inicial conhecida e uma revisão endurecida; a abordagem \textit{Darkside} investiga a obtenção da primeira chave apenas em cartões com comportamento compatível. Se nenhuma dessas condições for atendida, o cenário de recuperação será registrado como não aplicável à amostra, sem substituir essa constatação por um teste de chaves padrão. A caracterização do gerador, por si só, não será usada como prova de vulnerabilidade.
+
+O plano mínimo é de três repetições válidas por cenário executável e por configuração de cartão, com retorno ao estado inicial entre repetições. Uma repetição válida exige registro da configuração, interação concluída ou falha observável e preservação da saída; interrupções de energia, conexão ou configuração serão anotadas à parte e justificadas. O número pequeno de repetições servirá para verificar consistência local, não para estimar uma taxa populacional. O cenário de impacto usará um direito de acesso sintético: a política A aceitará o valor lido no cartão, enquanto a política B consultará o direito autoritativo mantido na aplicação simulada. Após uma alteração controlada do valor no cartão, a decisão de cada política será comparada com o estado originalmente autorizado. Essa comparação avalia a confiança no dado local, sem pretender demonstrar resistência à emulação de UID.
 
 \section{Variáveis e critérios de análise}
 
 
 As variáveis independentes incluem modelo do cartão, configuração das chaves, tipo de PRNG, presença de chave conhecida e método selecionado. As variáveis observadas incluem êxito ou falha, tempo de interação, tempo de processamento, quantidade de tentativas, chave recuperada, blocos acessíveis e integridade do conteúdo depois do ensaio.
 
-O sucesso criptográfico será definido como recuperação confirmada da chave de teste. O sucesso de acesso será a leitura ou escrita de um bloco previamente definido e permitido pela autorização da bancada. O sucesso de cópia não será chamado de ``clonagem do sistema'' sem que uma aplicação simulada aceite a segunda credencial sob critério especificado. Essa separação reduz ambiguidades.
+O sucesso criptográfico será definido como recuperação confirmada da chave de teste. O sucesso de acesso será a leitura ou a escrita de um bloco previamente definido e permitido pela autorização da bancada. O sucesso de cópia não será chamado de ``clonagem do sistema'' sem que uma aplicação simulada aceite a segunda credencial sob critério especificado. Essa separação reduz ambiguidades.
 
 \section{Tratamento dos dados}
 
 
-Cada repetição terá data, duração, hardware, software, configuração inicial, saída relevante e observações. Os tempos serão apresentados com unidade e separados entre interação com o cartão e processamento posterior. A quantidade de repetições por cenário será definida antes da execução, considerando duração, estabilidade e risco de desgaste da amostra, e será justificada no relatório final.
+Cada repetição terá data, duração, hardware, software, configuração inicial, saída relevante e observações. Os tempos serão apresentados com a unidade de medida e discriminados por etapa de interação com o cartão e de processamento posterior. Para cada cenário, serão informados o número de repetições válidas, os êxitos observados e as falhas; quando houver duração mensurável, serão apresentados a mediana e o intervalo mínimo--máximo. Qualquer mudança no plano mínimo de três repetições será justificada no relatório final.
 
-Resultados malsucedidos serão preservados. Uma falha pode decorrer de versão diferente, configuração incorreta, incompatibilidade de leitor, proteção adicional ou comportamento não previsto. Excluir essas ocorrências produziria uma visão distorcida da reprodutibilidade. Na discussão, será feita comparação entre mediana, intervalo observado e valores descritos na literatura, sem presumir equivalência de hardware.
+Resultados malsucedidos serão preservados. Uma falha pode decorrer de versão diferente, configuração incorreta, incompatibilidade de leitor, proteção adicional ou comportamento não previsto. Excluir essas ocorrências produziria uma visão distorcida da reprodutibilidade. Na discussão, a mediana e o intervalo observado serão comparados com os valores descritos na literatura, sem presumir equivalência de hardware.
 
 \section{Validade e limitações}\label{sec:limitacoes}
 
 
-A validade interna depende de controlar configuração e confirmar que o resultado deriva do mecanismo avaliado. Por exemplo, recuperar uma chave que já constava em um dicionário não valida um ataque criptográfico. A validade externa será limitada pela quantidade de cartões e versões. Uma amostra pequena permite demonstração de existência, mas não estima a frequência de vulnerabilidade em toda a base mundial.
+A validade interna depende de controlar a configuração e confirmar que o resultado deriva do mecanismo avaliado. Por exemplo, recuperar uma chave que já constava em um dicionário não valida um ataque criptográfico. A validade externa será limitada pela quantidade de cartões e versões. Uma amostra pequena permite demonstrar a ocorrência de uma vulnerabilidade nas condições avaliadas, mas não estima a frequência de vulnerabilidade em toda a base mundial.
 
-Também existe diferença entre cartão isolado e sistema em produção. O laboratório pode demonstrar leitura ou alteração de memória, mas não observará necessariamente validação em servidor, detecção de fraude, listas de bloqueio ou controles físicos. Todas as conclusões devem ser condicionadas ao modelo testado.
+Também existe diferença entre cartão isolado e sistema em produção. Os ensaios em laboratório podem demonstrar a leitura ou a alteração da memória. A possibilidade de avaliar a validação em servidor, a detecção de fraude, as listas de bloqueio e os controles físicos depende do modelo testado. Todas as conclusões devem ser condicionadas ao modelo testado.
 
 
+\needspace{6\baselineskip}
 \section{Salvaguardas éticas}
 
 

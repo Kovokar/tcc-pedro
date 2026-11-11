@@ -10,7 +10,7 @@ O trabalho de \citeonline{gans2008} apresentou uma análise prática da arquitet
 
 \citeonline{nohl2008} reconstruíram o Crypto1 por engenharia reversa do circuito. O resultado enfraqueceu a suposição de que um algoritmo implementado apenas em hardware permaneceria desconhecido devido ao custo. A partir da reconstrução, a comunidade científica pôde examinar a estrutura da cifra, testar hipóteses e desenvolver criptoanálises reproduzíveis. O episódio exemplifica o princípio de que a segurança deve depender da proteção das chaves, e não do segredo do algoritmo.
 
-\citeonline{garcia2008} sistematizaram a cifra, o protocolo e ataques que permitem analisar comunicações e recuperar chaves em diferentes cenários. \citeonline{courtois2008}, por sua vez, investigaram ataques algébricos contra o Crypto1. O resumo disponibilizado no Cryptology ePrint Archive descreve essa linha de análise. Como o texto integral não foi conferido nesta adaptação, seu uso é complementar aos artigos acessíveis e não sustenta isoladamente as conclusões.
+\citeonline{garcia2008} sistematizaram a cifra, o protocolo e ataques que permitem analisar comunicações e recuperar chaves em diferentes cenários. Sua análise complementa a engenharia reversa ao explicitar propriedades da cifra e as condições necessárias para cada forma de recuperação.
 
 \citeonline{garcia2009} ampliaram o cenário ao demonstrar ataques que exigiam somente interação sem fio com o cartão, sem acesso contínuo a um leitor legítimo. Os autores analisaram o tratamento de paridade e a autenticação aninhada, obtendo informação para recuperação de chaves em condições específicas. A técnica de autenticação aninhada, conhecida nas ferramentas como \textit{Nested Attack}, parte de pelo menos uma chave de setor já conhecida; não recupera por si só a primeira chave \cite{garcia2009,mfoc}. Esse resultado é particularmente relevante em modelos nos quais o cartão fica temporariamente acessível a um agente, mesmo sem uso em uma catraca ou terminal real.
 
@@ -41,7 +41,6 @@ O Quadro~\ref{qua:3} sintetiza as contribuições dos estudos revisados.
 2008 & de Koning Gans, Hoepman e Garcia & Ataque prático associado ao PRNG e à maleabilidade & Relaciona protocolo a leitura e modificação sob condições definidas \\
 2008 & Nohl et al. & Engenharia reversa do Crypto1 & Permite análise pública do algoritmo proprietário \\
 2008 & Garcia et al. & Descrição e criptoanálise abrangentes & Fundamenta recuperação de chaves e análise de sessões \\
-2008 & Courtois, Nohl e O'Neil & Ataques algébricos & Mostra outra linha de análise da cifra \\
 2009 & Garcia et al. & Ataques com interação apenas com o cartão; \textit{Nested Attack} & Amplia o modelo de ameaça \\
 2015 & Meijer e Verdult & \textit{Hardnested Attack} em cartões endurecidos & Expõe limites de correções centradas no PRNG \\
 \end{longtable}
@@ -65,7 +64,7 @@ Uma chave de 48 bits já oferece margem limitada quando comparada a padrões con
 
 Como cifra de fluxo, o Crypto1 gera uma sequência combinada com o texto. Cifras dessa classe são sensíveis a reutilização de fluxo e maleabilidade quando não acompanhadas de autenticação robusta da mensagem. A maleabilidade significa que alterações controladas no texto cifrado podem produzir alterações relacionadas no texto claro, ainda que o agente não conheça inicialmente todo o conteúdo. \citeonline{gans2008} exploraram essa propriedade em conjunto com fraquezas do protocolo.
 
-\citeonline{garcia2008} descrevem funções e relações que sustentam ataques mais amplos, inclusive análise de sessões capturadas. \citeonline{courtois2008} estudam a cifra como sistema de relações algébricas. \citeonline{meijer2015} demonstram que, mesmo com melhoria da aleatoriedade em variantes endurecidas, características da cifra e da autenticação continuam permitindo redução significativa do problema sob certas precondições.
+\citeonline{garcia2008} descrevem funções e relações que sustentam ataques mais amplos, inclusive análise de sessões capturadas. \citeonline{meijer2015} demonstram que, mesmo com melhoria da aleatoriedade em variantes endurecidas, características da cifra e da autenticação continuam permitindo redução significativa do problema sob certas precondições.
 
 Esses resultados justificam classificar a fragilidade do Crypto1 como estrutural, não somente operacional. Alterar uma chave padrão por outra aleatória é necessário para evitar ataques triviais, mas não transforma o algoritmo em mecanismo moderno. De modo semelhante, melhorar o PRNG remove ou dificulta técnicas dependentes da previsibilidade, porém não corrige todas as relações exploráveis da cifra.
 
@@ -113,7 +112,7 @@ Escuta consiste em observar a comunicação entre cartão e leitor legítimo sem
 
 Repetição reapresenta mensagens obtidas em uma sessão anterior. Retransmissão, ou \textit{relay}, cria um canal entre cartão e leitor legítimos que estão fisicamente separados, encaminhando mensagens em tempo real. Esse último ataque pode afetar até protocolos criptograficamente fortes quando não há limite de tempo ou verificação de proximidade. Logo, trocar Crypto1 por AES não resolve automaticamente todo cenário de relay.
 
-O presente TCC não realizará retransmissão contra sistemas reais. A classe será tratada conceitualmente para não confundir riscos. Documentação mais recente apresenta recursos como temporizadores e verificação de proximidade em produtos sucessores, mas a eficácia depende da configuração completa \cite{nxpplus2021,nxpdesfire}.
+O presente TCC não realizará retransmissão contra sistemas reais. A classe será tratada conceitualmente para não confundir riscos. A documentação do MIFARE DESFire EV3 apresenta verificação de proximidade como recurso de proteção; sua eficácia depende da configuração completa do sistema \cite{nxpdesfire}.
 
 \subsection{Recuperação de chaves}
 
@@ -201,7 +200,6 @@ O Quadro~\ref{qua:5} sintetiza os trabalhos relacionados e seus limites.
 \citeonline{nohl2008} & Crypto1 em silício; engenharia reversa & Reconstrução pública do algoritmo & Não cobre ataques publicados depois \\
 \citeonline{gans2008} & Cartão e protocolo; ataque prático & PRNG, maleabilidade, leitura e modificação de memória & Resultados dependem de condições específicas \\
 \citeonline{garcia2008} & Crypto1 e sessões; criptoanálise & Recuperação de chaves e análise de comunicações & Os cenários exigem distinção \\
-\citeonline{courtois2008} & Crypto1; ataque algébrico & Redução do esforço de recuperação & Texto integral não conferido \\
 \citeonline{garcia2009} & Cartão; interação sem leitor legítimo & Paridade e autenticação aninhada & Tempos dependem da amostra e das precondições \\
 \citeonline{meijer2015} & Cartões endurecidos; criptoanálise & Ataque independente de PRNG fraco & Requer uma chave previamente conhecida \\
 \end{longtable}

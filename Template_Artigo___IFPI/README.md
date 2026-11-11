@@ -30,11 +30,11 @@ Antes da entrega, confirmar:
 - necessidade da folha de aprovação nesta etapa, conforme orientação institucional;
 - modelos e revisões dos cartões, leitor, sistema e programas; aquisição dos cartões e do leitor pelo pesquisador;
 - técnica de recuperação compatível com a amostra e quantidade de repetições;
-- leitura das fontes integrais ainda pendentes e normalização exigida pelo curso.
+- normalização exigida pelo curso.
 
 Nenhum agradecimento ou termo de autorização fictício foi incluído. Anexos e conteúdo ilustrativo não entram no documento montado.
 
-## Conferência das fontes — 2 de novembro de 2026
+## Conferência das fontes — 10 de novembro de 2026
 
 A conferência foi direcionada às afirmações centrais; acesso a um documento não significa revisão exaustiva de todo o seu conteúdo.
 
@@ -43,12 +43,12 @@ A conferência foi direcionada às afirmações centrais; acesso a um documento 
 | Nohl et al. (2008), de Koning Gans, Hoepman e Garcia (2008), Garcia et al. (2008; 2009), Meijer e Verdult (2015) | Textos acessíveis em USENIX, arXiv e páginas acadêmicas ou dos autores; conferidos os mecanismos e as precondições centrais. Preservada a necessidade de chave inicial no cenário de 2015. |
 | Classic EV1 1K/4K, DESFire EV3, AN10927, AN10922 e AN10969 | Documentos oficiais acessíveis; conferidas características centrais de memória, identificadores, diversificação e limites dos controles sistêmicos. |
 | Folha pública do Plus EV2 de 2020 | Conferidas compatibilidade e migração para autenticação e mensageria AES. |
-| Datasheet Plus EV2 de 2021 | Metadados e capacidades na página oficial conferidos; o download do texto integral não foi acessível. Não se afirma validação detalhada de todas as configurações. |
-| Courtois, Nohl e O'Neil (2008) | Resumo e metadados no ePrint conferidos; PDF não acessível. Utilizado como referência complementar de ataques algébricos, sem importar tempos publicados. |
+| NIST SP 800-98 (2007) | Texto oficial consultado para funcionamento, componentes, tipos de etiqueta e faixas de RFID. |
 | ISO/IEC 14443-2, 14443-3 e 18092 | Consultados resumos e metadados oficiais. Textos integrais não consultados; não se afirma conformidade normativa integral. |
 | NIST SP 800-12, SP 800-30 e SP 800-57 | Textos oficiais acessíveis; conferidos conceitos centrais de segurança, avaliação de risco e gestão de chaves. A autoria da SP 800-30 foi corrigida para Joint Task Force Transformation Initiative, conforme a publicação. |
 | Prodanov e Freitas (2013) | Livro disponível na Feevale; conferida a classificação da pesquisa. |
-| Finkenzeller (2010) | Mantida a referência do texto-base; o texto integral não foi acessível nesta adaptação. Requer conferência antes da versão final. |
+
+As citações de Finkenzeller (2010), Courtois, Nohl e O'Neil (2008) e do datasheet Plus EV2 de 2021 foram retiradas da versão apresentada, pois as afirmações correspondentes passaram a ser apoiadas em fontes consultadas ou foram excluídas.
 
 As afirmações históricas dependentes da página genérica do Classic foram retiradas ou substituídas por características sustentadas pelos datasheets consultados, pois o conteúdo daquela página não ficou disponível. O manual institucional, sem citação no corpo do texto adaptado, não foi incluído na bibliografia do artigo. As datas de consulta registradas no texto-base não foram apresentadas como consultas realizadas nesta adaptação.
 

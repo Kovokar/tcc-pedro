@@ -7,7 +7,7 @@
 \subsection{Conceito e funcionamento geral}
 
 
-RFID é uma forma de identificação automática baseada em comunicação por radiofrequência. Em sua configuração mais simples, um leitor produz um campo, uma etiqueta situada na área de operação responde e uma aplicação interpreta o identificador ou os dados recebidos. Essa definição ampla inclui sistemas com propriedades muito diferentes. \citeonline{finkenzeller2010} apresenta RFID como um campo interdisciplinar que envolve radiofrequência, circuitos integrados, protocolos, armazenamento de dados e segurança.
+RFID é uma forma de identificação automática baseada em comunicação por radiofrequência. Em sua configuração mais simples, um leitor produz um campo, uma etiqueta situada na área de operação responde e uma aplicação interpreta o identificador ou os dados recebidos. Essa definição ampla inclui sistemas com propriedades muito diferentes. O guia técnico do NIST descreve a interação entre etiqueta, leitor e sistemas de processamento e distingue os tipos de etiqueta conforme a fonte de energia \cite{karygiannis2007}.
 
 Um sistema RFID não se encerra na interface aérea. A etiqueta pode estar associada a uma pessoa ou objeto; o leitor converte sinais em comandos e respostas digitais; um controlador aplica regras locais; e uma retaguarda armazena cadastros, eventos e políticas. A utilidade surge da integração entre esses componentes. Pela mesma razão, a segurança precisa ser avaliada de ponta a ponta: proteger a transmissão não impede que um servidor aceite uma regra incorreta, e proteger o servidor não torna confiável uma credencial que possa ser reproduzida sem detecção.
 
@@ -62,7 +62,7 @@ LF & Frequência relativamente baixa & Acoplamento de campo próximo & Identific
 HF & Inclui sistemas em 13,56 MHz & Acoplamento indutivo & Cartões, bibliotecas e NFC & Faixa do MIFARE Classic \\
 UHF & Frequências superiores e maior dependência de propagação & Retroespa\-lha\-mento em muitas aplicações & Logística e inventário & Fora do objeto principal \\
 \end{longtable}
-\noindent\fontsize{10}{12}\selectfont Fonte: elaborado pelo autor com base em \citeonline{finkenzeller2010}.\par\addvspace{\baselineskip}
+\noindent\fontsize{10}{12}\selectfont Fonte: elaborado pelo autor com base em \citeonline{karygiannis2007}.\par\addvspace{\baselineskip}
 \endgroup
 
 
@@ -175,7 +175,7 @@ As pesquisas mostraram que a realização concreta desses objetivos é mais frac
 
 Crypto1 é uma cifra de fluxo proprietária associada a uma chave de 48 bits. Cifras de fluxo geram uma sequência que é combinada com os dados, normalmente por operação XOR. Quando usadas corretamente, podem oferecer confidencialidade; porém, reutilização de fluxo, previsibilidade e ausência de proteção de integridade criam oportunidades de análise e manipulação.
 
-\citeonline{nohl2008} reconstruíram o algoritmo a partir de imagens do circuito e comportamento do protocolo. O trabalho mostrou que o tamanho nominal da chave não expressava toda a segurança efetiva, pois outras propriedades permitiam estratégias melhores que a busca exaustiva simples. \citeonline{garcia2008} apresentaram uma descrição aprofundada do Crypto1 e ataques relacionados à recuperação de chaves e à análise de comunicações. \citeonline{courtois2008} examinaram relações algébricas da cifra.
+\citeonline{nohl2008} reconstruíram o algoritmo a partir de imagens do circuito e comportamento do protocolo. O trabalho mostrou que o tamanho nominal da chave não expressava toda a segurança efetiva, pois outras propriedades permitiam estratégias melhores que a busca exaustiva simples. \citeonline{garcia2008} apresentaram uma descrição aprofundada do Crypto1 e ataques relacionados à recuperação de chaves e à análise de comunicações.
 
 Um elemento central é o registrador de deslocamento com realimentação linear, ou LFSR, combinado a uma função de filtragem não linear. A análise completa das equações ultrapassa o nível necessário para descrever o risco aplicado, mas alguns aspectos devem ser preservados: o estado possui relação com a chave e as entradas do protocolo; a saída não oferece a resistência esperada; e propriedades do protocolo fornecem informação que reduz o trabalho de recuperação. Assim, não é correto afirmar apenas que uma chave de 48 bits é fraca ``porque computadores ficaram mais rápidos''. A vulnerabilidade decorre da combinação entre espaço de chave, construção criptográfica, geração de desafios e protocolo.
 

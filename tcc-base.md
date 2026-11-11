@@ -339,10 +339,10 @@ O modelo de ameaça deve explicitar:
 
 ## 4.5 Ambiente experimental
 
-| Item | Identificação e versão | Finalidade | Origem/autorização |
+| Item | Identificação e versão | Finalidade | Origem ou registro |
 |---|---|---|---|
-| Cartão de teste | [MODELO/REVISÃO] | Alvo controlado | Propriedade do pesquisador |
-| Leitor | Proxmark3 RDV4 (proposto) | Comunicação com o cartão | Propriedade ou autorização a confirmar |
+| Cartão de teste | [MODELO/REVISÃO] | Alvo controlado | Aquisição própria prevista |
+| Leitor | Proxmark3 RDV4 (proposto) | Comunicação com o cartão | Aquisição própria prevista |
 | Computador | Notebook x86-64 com Ubuntu 24.04 LTS (proposto) | Execução e registro | Equipamento próprio ou autorizado, a confirmar |
 | Software | Cliente Proxmark3 (proposto) | Ensaio autorizado | Versão e origem a registrar antes do teste |
 

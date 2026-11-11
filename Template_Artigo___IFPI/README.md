@@ -28,7 +28,7 @@ Antes da entrega, confirmar:
 
 - examinadores e data de defesa;
 - necessidade da folha de aprovação nesta etapa, conforme orientação institucional;
-- modelos e revisões dos cartões, leitor, sistema e programas; propriedade ou autorização dos ativos;
+- modelos e revisões dos cartões, leitor, sistema e programas; aquisição dos cartões e do leitor pelo pesquisador;
 - técnica de recuperação compatível com a amostra e quantidade de repetições;
 - leitura das fontes integrais ainda pendentes e normalização exigida pelo curso.
 

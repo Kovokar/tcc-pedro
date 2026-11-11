@@ -177,30 +177,31 @@ O Quadro~\ref{qua:5} sintetiza os trabalhos relacionados e seus limites.
 
 \begingroup
 \small
+\renewcommand{\arraystretch}{1.2}
 \setlength{\LTpre}{\baselineskip}
 \setlength{\LTpost}{\baselineskip}
-\begin{longtable}{P{0.2000\dimexpr\linewidth-10\tabcolsep\relax}P{0.2000\dimexpr\linewidth-10\tabcolsep\relax}P{0.2000\dimexpr\linewidth-10\tabcolsep\relax}P{0.2000\dimexpr\linewidth-10\tabcolsep\relax}P{0.2000\dimexpr\linewidth-10\tabcolsep\relax}}
+\begin{longtable}{P{0.2000\dimexpr\linewidth-8\tabcolsep\relax}P{0.2700\dimexpr\linewidth-8\tabcolsep\relax}P{0.2600\dimexpr\linewidth-8\tabcolsep\relax}P{0.2700\dimexpr\linewidth-8\tabcolsep\relax}}
 \caption{Síntese dos trabalhos relacionados}\label{qua:5}\\
 \toprule
-\textbf{Trabalho} & \textbf{Objeto} & \textbf{Método} & \textbf{Contribuição} & \textbf{Limitação para este TCC} \\
+\textbf{Trabalho} & \textbf{Objeto e método} & \textbf{Contribuição} & \textbf{Limitação para este TCC} \\
 \midrule
 \endfirsthead
-\multicolumn{5}{l}{\small Quadro \thetable{} --- continuação}\\
+\multicolumn{4}{l}{\small Quadro \thetable{} --- continuação}\\
 \toprule
-\textbf{Trabalho} & \textbf{Objeto} & \textbf{Método} & \textbf{Contribuição} & \textbf{Limitação para este TCC} \\
+\textbf{Trabalho} & \textbf{Objeto e método} & \textbf{Contribuição} & \textbf{Limitação para este TCC} \\
 \midrule
 \endhead
 \midrule
-\multicolumn{5}{r}{\small Continua na próxima página.}\\
+\multicolumn{4}{r}{\small Continua na próxima página.}\\
 \endfoot
 \bottomrule
 \endlastfoot
-\citeonline{nohl2008} & Crypto1 em silício & Engenharia reversa de circuito e protocolo & Reconstrução do algoritmo & Não representa sozinho todas as classes posteriores \\
-\citeonline{gans2008} & Cartão e protocolo & Ataque prático & PRNG, maleabilidade, leitura e modificação & Resultados possuem precondições específicas \\
-\citeonline{garcia2008} & Crypto1 e sessões & Criptoanálise & Recuperação de chaves e análise de comunicação & Exige separar os cenários descritos \\
-\citeonline{courtois2008} & Crypto1 & Ataque algébrico & Redução do esforço de recuperação & Texto integral pendente; usar com fontes revisadas por pares \\
-\citeonline{garcia2009} & Interação com cartão & Ataques ativos sem leitor legítimo & Paridade e autenticação aninhada & Tempos dependem do ambiente e da precondição \\
-\citeonline{meijer2015} & Cartões endurecidos & Criptoanálise de texto cifrado & Ataque independente de PRNG fraco & Requer conhecimento prévio de uma chave \\
+\citeonline{nohl2008} & Crypto1 em silício; engenharia reversa & Reconstrução pública do algoritmo & Não cobre ataques publicados depois \\
+\citeonline{gans2008} & Cartão e protocolo; ataque prático & PRNG, maleabilidade, leitura e modificação de memória & Resultados dependem de condições específicas \\
+\citeonline{garcia2008} & Crypto1 e sessões; criptoanálise & Recuperação de chaves e análise de comunicações & Os cenários exigem distinção \\
+\citeonline{courtois2008} & Crypto1; ataque algébrico & Redução do esforço de recuperação & Texto integral não conferido \\
+\citeonline{garcia2009} & Cartão; interação sem leitor legítimo & Paridade e autenticação aninhada & Tempos dependem da amostra e das precondições \\
+\citeonline{meijer2015} & Cartões endurecidos; criptoanálise & Ataque independente de PRNG fraco & Requer uma chave previamente conhecida \\
 \end{longtable}
 \noindent\fontsize{10}{12}\selectfont Fonte: elaborado pelo autor.\par\addvspace{\baselineskip}
 \endgroup

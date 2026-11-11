@@ -178,7 +178,7 @@ Analisar as vulnerabilidades de segurança do MIFARE Classic e suas implicaçõe
 
 O objeto principal é o MIFARE Classic, sobretudo as variantes 1K e 4K e os mecanismos relacionados à memória, às chaves setoriais, à autenticação e ao Crypto1. Produtos MIFARE Plus e MIFARE DESFire são tratados somente como referências de comparação e migração. O estudo não avalia toda a família MIFARE como se seus integrantes compartilhassem a mesma arquitetura de segurança.
 
-Os experimentos serão realizados exclusivamente com cartões e leitores pertencentes ao pesquisador ou formalmente autorizados. Dados, chaves, UIDs de referência e conteúdos gravados serão sintéticos. Não serão executados testes contra catracas, validadores, sistemas de transporte, instalações corporativas ou credenciais de terceiros. Também não fazem parte do escopo o desenvolvimento de firmware ofensivo, a alteração de equipamentos em produção ou a distribuição de segredos pertencentes a uma implantação real.
+Os experimentos serão realizados com cartões e leitor de propriedade do pesquisador, cuja aquisição será confirmada antes dos ensaios. Dados, chaves, UIDs de referência e conteúdos gravados serão sintéticos. Não serão executados testes contra catracas, validadores, sistemas de transporte, instalações corporativas ou credenciais de terceiros. Também não fazem parte do escopo o desenvolvimento de firmware ofensivo, a alteração de equipamentos em produção ou a distribuição de segredos pertencentes a uma implantação real.
 
 A descrição acadêmica buscará oferecer reprodutibilidade suficiente para validar os resultados no ambiente autorizado, mas evitará direcionamento a um alvo específico. Logs e imagens deverão ser revisados antes da publicação para remover chaves, identificadores ou informações que possam ser confundidas com dados operacionais. Caso a instituição exija termo de autorização ou outro procedimento, essa documentação deverá ser incluída em anexo.
 
@@ -508,13 +508,13 @@ Ficam fora do escopo o comprometimento do sistema operacional de leitores, a ext
 
 ## 4.5 Ambiente experimental
 
-A bancada será isolada de sistemas de acesso, transporte ou pagamento. Os cartões conterão dados sintéticos e valores sem utilidade externa. O quadro a seguir contém uma configuração hipotética, a confirmar antes dos ensaios.
+A bancada será isolada de sistemas de acesso, transporte ou pagamento. Os cartões conterão dados sintéticos e valores sem utilidade externa. Os cartões e o leitor previstos serão adquiridos pelo pesquisador. O quadro a seguir contém uma configuração proposta, a confirmar antes dos ensaios.
 
-| Item | Modelo ou versão | Função | Controle de autorização |
+| Item | Modelo ou versão | Função | Origem ou registro |
 |---|---|---|---|
-| Cartão 1 | Classic EV1 1K (proposto) | Amostra MIFARE Classic 1K | Propriedade a confirmar |
-| Cartão 2 | Classic 1K de outra revisão (proposto) | Amostra alternativa/endurecida, se disponível | Propriedade a confirmar |
-| Leitor | Proxmark3 RDV4 (proposto) | Comunicação e captura em bancada | Propriedade/autorização a documentar |
+| Cartão 1 | Classic EV1 1K (proposto) | Amostra MIFARE Classic 1K | Aquisição própria prevista |
+| Cartão 2 | Classic 1K de outra revisão (proposto) | Amostra alternativa/endurecida, se disponível | Aquisição própria prevista |
+| Leitor | Proxmark3 RDV4 (proposto) | Comunicação e captura em bancada | Aquisição própria prevista |
 | Computador | Notebook x86-64 (proposto) | Execução e registro | Ambiente local isolado |
 | Sistema operacional | Ubuntu 24.04 LTS (proposto) | Plataforma de teste | Versão a registrar |
 | Software | Cliente Proxmark3 (proposto) | Leitura e ensaio autorizado | Versão e origem a registrar |
@@ -579,7 +579,7 @@ Não será usada infraestrutura real. A aplicação conterá identificadores e r
 
 | Experimento | Repetição | Precondição | Interação | Processamento | Resultado | Evidência |
 |---|---:|---|---:|---:|---|---|
-| E1 | 1 | Cartão de teste próprio ou autorizado | — | — | Não executado no TCC 1 | — |
+| E1 | 1 | Cartão de teste próprio, após aquisição | — | — | Não executado no TCC 1 | — |
 | E2 | 1 | Chave padrão deliberada em cartão de teste | — | — | Não executado no TCC 1 | — |
 | E3 | 1 | Amostra e técnica compatíveis, a confirmar | — | — | Não executado no TCC 1 | — |
 | E4 | 1 | Aplicação simulada com dados sintéticos | — | — | Não executado no TCC 1 | — |
@@ -736,7 +736,7 @@ ROSS, Ron. **Guide for conducting risk assessments**. Gaithersburg: National Ins
 | Leitor e firmware | Proxmark3 RDV4; firmware a registrar (proposto) |
 | Sistema e software | Ubuntu 24.04 LTS e cliente Proxmark3 (propostos) |
 | Estado inicial | Imagem de referência a coletar antes do ensaio |
-| Precondição | Cartão próprio ou autorizado com dados sintéticos |
+| Precondição | Cartão próprio, após aquisição, com dados sintéticos |
 | Procedimento executado | Não executado no TCC 1 |
 | Resultado observado | Não executado no TCC 1 |
 | Duração de interação | Não medida |

@@ -50,7 +50,7 @@
       display: none;
       position: absolute;
       inset: 0;
-      padding: clamp(28px, 4.2vw, 76px) clamp(32px, 6vw, 108px) clamp(60px, 6vw, 96px);
+      padding: clamp(112px, 9vw, 142px) clamp(32px, 6vw, 108px) clamp(60px, 6vw, 96px);
       background: var(--paper);
       overflow: auto;
     }
@@ -404,6 +404,19 @@
       line-height: 1.35;
     }
 
+    .timeline .pill-list {
+      gap: 7px;
+      margin-top: 16px;
+    }
+
+    .timeline .pill {
+      padding: 7px 11px;
+      background: #e8f4e9;
+      color: var(--green);
+      font-size: clamp(13px, 1vw, 16px);
+      font-weight: 700;
+    }
+
     .split {
       display: grid;
       grid-template-columns: 1.15fr .85fr;
@@ -524,67 +537,173 @@
       white-space: nowrap;
     }
 
-    .slide-timer {
+    .timeboard {
       position: fixed;
       z-index: 21;
-      top: 24px;
-      right: 28px;
-      width: 74px;
-      height: 74px;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      background: #102b24;
-      color: white;
-      box-shadow: 0 5px 22px rgba(0, 0, 0, .18);
-    }
-
-    .slide-timer svg {
-      width: 68px;
-      height: 68px;
-      transform: rotate(-90deg);
-    }
-
-    .slide-timer circle {
-      fill: none;
-      stroke-width: 5;
-    }
-
-    .slide-timer .timer-track {
-      stroke: #4a705c;
-    }
-
-    .slide-timer .timer-progress {
-      stroke: var(--mint);
-      stroke-linecap: round;
-    }
-
-    .slide-timer span {
-      position: absolute;
-      font-size: 17px;
-      font-weight: 800;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 7px 18px 9px;
+      background: rgba(6, 25, 17, .97);
+      color: #fff;
+      box-shadow: 0 5px 18px rgba(0, 0, 0, .19);
       font-variant-numeric: tabular-nums;
     }
 
+    .timeboard[hidden] {
+      display: none;
+    }
+
+    .timeboard-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 27px;
+      margin-bottom: 6px;
+      font-size: 12px;
+    }
+
+    .timeboard-head strong {
+      color: var(--mint);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .timeboard-head .time-summary {
+      margin-left: auto;
+      white-space: nowrap;
+    }
+
+    .timeboard-head .buffer {
+      color: #e6bc69;
+      white-space: nowrap;
+    }
+
+    .timeboard button {
+      border: 1px solid #648c73;
+      border-radius: 5px;
+      padding: 3px 9px;
+      color: #fff;
+      background: #1a4b36;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .timeboard button:hover,
+    .timeboard button:focus-visible {
+      background: #29654a;
+      outline: 2px solid #bde8ca;
+    }
+
+    .timeboard-track {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      gap: 5px;
+    }
+
+    .time-slot {
+      position: relative;
+      min-width: 0;
+      height: 48px;
+      padding: 4px 6px 7px;
+      overflow: hidden;
+      border: 1px solid #426b53;
+      border-radius: 6px;
+      background: #153a2a;
+    }
+
+    .time-slot.is-slide {
+      border-color: #f1d996;
+      box-shadow: inset 0 0 0 1px #f1d996;
+    }
+
+    .time-slot.is-ticking {
+      background: #1e563d;
+    }
+
+    .time-slot.is-done {
+      background: #683329;
+      border-color: #a65d4c;
+      animation: deadline-pop .45s ease-out;
+    }
+
+    .time-slot.is-done.is-slide {
+      border-color: #ffd488;
+      box-shadow: inset 0 0 0 1px #ffd488;
+    }
+
+    .time-slot-top {
+      display: flex;
+      align-items: baseline;
+      gap: 3px;
+      white-space: nowrap;
+    }
+
+    .time-slot-number {
+      color: #a8d2b6;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .time-slot-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-size: 10px;
+    }
+
+    .time-slot-clock {
+      display: block;
+      margin-top: 1px;
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .time-slot-bar {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 3px;
+      width: var(--fill, 0%);
+      background: var(--mint);
+    }
+
+    .is-done .time-slot-bar {
+      background: #ffc293;
+    }
+
+    @keyframes deadline-pop {
+      50% {
+        filter: brightness(1.65);
+      }
+    }
+
     @media (max-width: 800px) {
-      .slide-timer {
-        top: 12px;
-        right: 12px;
-        width: 54px;
-        height: 54px;
+      .timeboard {
+        padding: 6px 10px 8px;
       }
 
-      .slide-timer svg {
-        width: 50px;
-        height: 50px;
+      .timeboard-head {
+        flex-wrap: wrap;
+        gap: 5px 8px;
       }
 
-      .slide-timer span {
-        font-size: 12px;
+      .timeboard-head .time-summary {
+        margin-left: 0;
+      }
+
+      .timeboard-track {
+        display: flex;
+        overflow-x: auto;
+        scrollbar-width: thin;
+      }
+
+      .time-slot {
+        flex: 0 0 82px;
       }
 
       .slide {
-        padding: 30px 25px 75px;
+        padding: 116px 25px 75px;
       }
 
       .two,
@@ -646,7 +765,7 @@
       }
 
       .controls,
-      .slide-timer {
+      .timeboard {
         display: none;
       }
 
@@ -694,28 +813,28 @@
       <p class="source">Fonte: datasheets MIFARE Classic EV1 1K/4K (NXP); introdução do TCC1.</p>
     </section>
 
-    <section class="slide dark" aria-label="Slide 3: problema de pesquisa">
-      <p class="eyebrow">02 · Problema de pesquisa</p>
-      <p class="quote">Quais vulnerabilidades conhecidas do MIFARE Classic comprometem suas propriedades de segurança e
-        quais medidas podem reduzir os riscos durante a migração de sistemas legados?</p>
-      <p class="lead muted">A análise liga mecanismo, precondição, impacto e controle — sem presumir que um cartão
-        isolado represente todo o sistema.</p>
-      <p class="source">Fonte: seção “Problema de pesquisa” do TCC1.</p>
-    </section>
-
-    <section class="slide" aria-label="Slide 4: objetivo e escopo">
-      <p class="eyebrow">03 · Objetivo e recorte</p>
+    <section class="slide" aria-label="Slide 3: objetivo e escopo">
+      <p class="eyebrow">02 · Objetivo e recorte</p>
       <h2>Analisar as vulnerabilidades e orientar decisões de mitigação e migração</h2>
       <div class="grid two">
         <div class="card"><span class="tag">Entregue no TCC1</span>
           <h3>Base para a investigação</h3>
-          <p>Fundamentos de RFID e MIFARE Classic, revisão de pesquisas, classificação das falhas e delineamento
-            metodológico.</p>
+          <div class="pill-list" aria-label="Fundamentos, revisão científica, classes de falhas e método proposto">
+            <span class="pill">Fundamentos</span>
+            <span class="pill">Revisão científica</span>
+            <span class="pill">Classes de falhas</span>
+            <span class="pill">Método proposto</span>
+          </div>
         </div>
         <div class="card"><span class="tag">Previsto para o TCC2</span>
           <h3>Verificação e recomendações</h3>
-          <p>Ensaios autorizados, análise das evidências, comparação com a literatura e diretrizes finais de migração.
-          </p>
+          <div class="pill-list"
+            aria-label="Ensaios autorizados, registro de evidências, comparação com a literatura e mitigação e migração">
+            <span class="pill">Ensaios autorizados</span>
+            <span class="pill">Evidências</span>
+            <span class="pill">Comparação</span>
+            <span class="pill">Mitigação e migração</span>
+          </div>
         </div>
       </div>
       <div class="callout"><strong>Nesta etapa não há resultados experimentais.</strong> As conclusões atuais vêm da
@@ -723,34 +842,38 @@
       <p class="source">Fonte: objetivos, resumo e seção “Pesquisa futura no TCC 2” do TCC1.</p>
     </section>
 
-    <section class="slide" aria-label="Slide 5: funcionamento do cartão">
-      <p class="eyebrow">04 · Fundamentos</p>
+    <section class="slide" aria-label="Slide 4: funcionamento do cartão">
+      <p class="eyebrow">03 · Fundamentos</p>
       <h2>Onde a segurança é decidida?</h2>
       <div class="inline-flow" role="img"
-        aria-label="Cartão é selecionado, leitor autentica um setor e aplicação decide se autoriza">
-        <div class="flow-step"><b>1 · Cartão</b><span>UID identifica o cartão durante a seleção. Blocos e setores
-            guardam dados.</span></div>
+        aria-label="O leitor seleciona o cartão pelo UID, autentica um setor com chave e a aplicação decide conforme suas regras">
+        <div class="flow-step"><b>1 · Cartão</b><span>O UID permite distingui-lo durante a seleção. A memória é
+            dividida em setores e blocos, com dados e condições de acesso.</span></div>
         <div class="arrow" aria-hidden="true">→</div>
-        <div class="flow-step"><b>2 · Leitor</b><span>Autentica o setor com chave A ou B usando Crypto1.</span></div>
+        <div class="flow-step"><b>2 · Leitor</b><span>Autentica o setor com a chave A ou B usando Crypto1. As
+            permissões determinam se pode ler ou gravar cada bloco.</span></div>
         <div class="arrow" aria-hidden="true">→</div>
-        <div class="flow-step"><b>3 · Aplicação</b><span>Interpreta dados e toma a decisão de acesso ou
-            transação.</span></div>
+        <div class="flow-step"><b>3 · Aplicação</b><span>Recebe os dados do leitor e aplica suas regras. Pode consultar
+            a
+            retaguarda antes de liberar o acesso ou registrar a transação.</span></div>
       </div>
       <div class="grid two">
         <div class="card">
           <h3>UID ≠ segredo</h3>
-          <p>O identificador é transmitido na seleção; sozinho, não prova autenticidade.</p>
+          <p>O identificador é transmitido na seleção. Reconhecer seu valor não comprova, por si só, que o cartão é
+            autêntico.</p>
         </div>
         <div class="card">
           <h3>Chave ≠ autorização final</h3>
-          <p>Autenticar um setor não garante que a retaguarda aceitará a operação.</p>
+          <p>Uma chave permite autenticar o setor correspondente, conforme as permissões. A autorização final depende
+            das regras da aplicação.</p>
         </div>
       </div>
       <p class="source">Fonte: NXP AN10927 e datasheets Classic EV1; fundamentação do TCC1.</p>
     </section>
 
-    <section class="slide" aria-label="Slide 6: classes de fragilidade">
-      <p class="eyebrow">05 · Mapa das fragilidades</p>
+    <section class="slide" aria-label="Slide 5: classes de fragilidade">
+      <p class="eyebrow">04 · Mapa das fragilidades</p>
       <h2>Três camadas de exposição</h2>
       <div class="grid three">
         <div class="card">
@@ -774,24 +897,35 @@
         (2020).</p>
     </section>
 
-    <section class="slide" aria-label="Slide 7: evolução das pesquisas">
-      <p class="eyebrow">06 · Trabalhos relacionados</p>
+    <section class="slide" aria-label="Slide 6: evolução das pesquisas">
+      <p class="eyebrow">05 · Trabalhos relacionados</p>
       <h2>A evidência científica evoluiu em etapas</h2>
       <div class="timeline">
         <div class="item">
           <div class="year">2008</div>
           <p><strong>Engenharia reversa e ataques práticos.</strong> Crypto1 torna-se analisável publicamente; pesquisas
             mostram fragilidades da cifra e do protocolo.</p>
+          <div class="pill-list" aria-label="Pesquisadores de 2008">
+            <span class="pill">Nohl et al.</span>
+            <span class="pill">de Koning Gans et al.</span>
+            <span class="pill">Garcia et al.</span>
+          </div>
         </div>
         <div class="item">
           <div class="year">2009</div>
           <p><strong>Interação direta com o cartão.</strong> Paridade e autenticação aninhada ampliam os cenários
             estudados.</p>
+          <div class="pill-list" aria-label="Pesquisadores de 2009">
+            <span class="pill">Garcia et al.</span>
+          </div>
         </div>
         <div class="item">
           <div class="year">2015</div>
           <p><strong>Cartões endurecidos.</strong> Melhorar o gerador de números não elimina toda a exposição; o ataque
             estudado exige uma chave conhecida.</p>
+          <div class="pill-list" aria-label="Pesquisadores de 2015">
+            <span class="pill">Meijer e Verdult</span>
+          </div>
         </div>
       </div>
       <div class="callout">Cada técnica tem precondições próprias. Modelo e revisão do cartão importam.</div>
@@ -799,8 +933,8 @@
         Verdult (2015).</p>
     </section>
 
-    <section class="slide dark" aria-label="Slide 8: implicações">
-      <p class="eyebrow">07 · Implicações</p>
+    <section class="slide dark" aria-label="Slide 7: implicações">
+      <p class="eyebrow">06 · Implicações</p>
       <h2>Uma falha no cartão não equivale automaticamente a invadir o sistema</h2>
       <div class="grid four">
         <div class="card">
@@ -829,8 +963,8 @@
       <p class="source">Fonte: quadro de propriedades de segurança e discussão de risco do TCC1; NXP (2020).</p>
     </section>
 
-    <section class="slide" aria-label="Slide 9: metodologia">
-      <p class="eyebrow">08 · Metodologia</p>
+    <section class="slide" aria-label="Slide 8: metodologia">
+      <p class="eyebrow">07 · Metodologia</p>
       <h2>Pesquisa aplicada, exploratória e descritiva</h2>
       <div class="split">
         <div>
@@ -850,8 +984,8 @@
       <p class="source">Fonte: capítulo “Metodologia” do TCC1; Prodanov e Freitas (2013).</p>
     </section>
 
-    <section class="slide" aria-label="Slide 10: ensaios planejados">
-      <p class="eyebrow">09 · Plano experimental para o TCC2</p>
+    <section class="slide" aria-label="Slide 9: ensaios planejados">
+      <p class="eyebrow">08 · Plano experimental para o TCC2</p>
       <h2>Quatro cenários, cada um com critério próprio de sucesso</h2>
       <div class="grid four">
         <div class="card">
@@ -880,33 +1014,7 @@
       <p class="source">Fonte: seção “Pesquisa futura no TCC 2” e metodologia do TCC1.</p>
     </section>
 
-    <section class="slide" aria-label="Slide 11: síntese">
-      <p class="eyebrow">10 · Síntese do TCC1</p>
-      <h2>O que esta etapa permite afirmar</h2>
-      <div class="grid two">
-        <div class="card">
-          <h3>Contribuição atual</h3>
-          <ul class="check">
-            <li>Organização das evidências sobre o Classic.</li>
-            <li>Separação entre cifra, protocolo e implantação.</li>
-            <li>Plano verificável para ensaios autorizados.</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3>Próxima etapa</h3>
-          <ul class="check">
-            <li>Executar e documentar os quatro cenários.</li>
-            <li>Comparar achados e tentativas malsucedidas.</li>
-            <li>Fundamentar mitigação e migração.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="callout"><strong>Síntese bibliográfica:</strong> controles sistêmicos reduzem o impacto, mas não
-        substituem a necessidade de planejar a saída da tecnologia legada.</div>
-      <p class="source">Fonte: resumo, introdução e “Pesquisa futura no TCC 2” do TCC1.</p>
-    </section>
-
-    <section class="slide dark" aria-label="Slide 12: encerramento e referências">
+    <section class="slide dark" aria-label="Slide 10: encerramento e referências">
       <p class="eyebrow">Encerramento</p>
       <h2>Obrigado.</h2>
       <p class="lead">Perguntas?</p>
@@ -928,53 +1036,129 @@
     </section>
   </main>
 
-  <div class="slide-timer" role="timer" aria-label="Tempo restante na contagem: 30 segundos"
-    title="Contagem contínua de 30 segundos">
-    <svg viewBox="0 0 68 68" aria-hidden="true">
-      <circle class="timer-track" cx="34" cy="34" r="26"></circle>
-      <circle id="timer-progress" class="timer-progress" cx="34" cy="34" r="26"></circle>
-    </svg>
-    <span id="timer-seconds" aria-hidden="true">30s</span>
+  <div class="timeboard" aria-label="Controle de tempo da apresentação">
+    <div class="timeboard-head">
+      <strong>Tempo por slide</strong>
+      <button id="timer-toggle" type="button" aria-label="Iniciar cronômetro">Iniciar</button>
+      <button id="timer-reset" type="button" aria-label="Zerar cronômetro">Zerar</button>
+      <span id="time-summary" class="time-summary" role="timer">00:00 / 15:00</span>
+      <span id="time-buffer" class="buffer">Roteiro 12:30 · margem 02:30</span>
+    </div>
+    <div id="timeboard-track" class="timeboard-track" aria-label="Contagens dos 10 slides"></div>
   </div>
 
   <nav class="controls" aria-label="Controles da apresentação">
     <button id="prev" type="button" aria-label="Slide anterior">←</button>
-    <span id="counter" aria-live="polite">1 / 12</span>
+    <span id="counter" aria-live="polite">1 / 10</span>
     <button id="next" type="button" aria-label="Próximo slide">→</button>
-    <div class="progress" role="progressbar" aria-label="Progresso da apresentação" aria-valuemin="1" aria-valuemax="12"
+    <div class="progress" role="progressbar" aria-label="Progresso da apresentação" aria-valuemin="1" aria-valuemax="10"
       aria-valuenow="1"><span id="bar"></span></div>
-    <span class="hint">← → navegar · F tela cheia · P imprimir</span>
+    <span class="hint">← → navegar · T tempo · F tela cheia · P imprimir</span>
   </nav>
 
   <script>
+    const timer_stat = false; // Altere para false para ocultar os timers.
+    document.querySelector('.timeboard').hidden = !timer_stat;
+
     const slides = [...document.querySelectorAll('.slide')];
     const counter = document.getElementById('counter');
     const prev = document.getElementById('prev');
     const next = document.getElementById('next');
     const bar = document.getElementById('bar');
     const progress = document.querySelector('.progress');
-    const timer = document.querySelector('.slide-timer');
-    const timerProgress = document.getElementById('timer-progress');
-    const timerSeconds = document.getElementById('timer-seconds');
-    const timerDuration = 30000;
-    const timerLength = 2 * Math.PI * 26;
+    const timing = [
+      { label: 'Capa', seconds: 30 },
+      { label: 'Contexto', seconds: 120 },
+      { label: 'Objetivo', seconds: 60 },
+      { label: 'Cartão', seconds: 85 },
+      { label: 'Fragilidades', seconds: 80 },
+      { label: 'Pesquisas', seconds: 90 },
+      { label: 'Implicações', seconds: 75 },
+      { label: 'Metodologia', seconds: 85 },
+      { label: 'Ensaios', seconds: 100 },
+      { label: 'Fim / refs.', seconds: 25 }
+    ];
+    const plannedSeconds = timing.reduce((total, item) => total + item.seconds, 0);
+    const limitSeconds = 15 * 60;
+    const track = document.getElementById('timeboard-track');
+    const timeSummary = document.getElementById('time-summary');
+    const timeBuffer = document.getElementById('time-buffer');
+    const timerToggle = document.getElementById('timer-toggle');
+    const timerReset = document.getElementById('timer-reset');
     let current = 0;
-    let timerStart = 0;
+    let elapsedBeforePause = 0;
+    let startedAt = 0;
+    let running = false;
+    let tick = null;
 
-    timerProgress.style.strokeDasharray = String(timerLength);
-
-    function updateTimer(now) {
-      const elapsed = Math.min(timerDuration, now - timerStart);
-      timerProgress.style.strokeDashoffset = String(timerLength * (1 - elapsed / timerDuration));
-      const remaining = Math.ceil((timerDuration - elapsed) / 1000);
-      timerSeconds.textContent = `${remaining}s`;
-      timer.setAttribute('aria-label', `Tempo restante na contagem: ${remaining} segundos`);
-      if (elapsed < timerDuration) requestAnimationFrame(updateTimer);
+    function formatSeconds(seconds) {
+      const whole = Math.max(0, Math.floor(seconds));
+      return `${String(Math.floor(whole / 60)).padStart(2, '0')}:${String(whole % 60).padStart(2, '0')}`;
     }
 
-    function startTimer() {
-      timerStart = performance.now();
-      updateTimer(timerStart);
+    let deadline = 0;
+    const slots = timing.map((item, index) => {
+      const start = deadline;
+      deadline += item.seconds;
+      const slot = document.createElement('div');
+      slot.className = 'time-slot';
+      slot.title = `Slide ${index + 1}: ${item.label} · ${formatSeconds(start)}–${formatSeconds(deadline)}`;
+      slot.innerHTML = `<div class="time-slot-top"><span class="time-slot-number">${String(index + 1).padStart(2, '0')}</span><span class="time-slot-label">${item.label}</span></div><span class="time-slot-clock">${formatSeconds(item.seconds)}</span><span class="time-slot-bar" aria-hidden="true"></span>`;
+      track.appendChild(slot);
+      return { ...item, start, end: deadline, element: slot, clock: slot.querySelector('.time-slot-clock') };
+    });
+
+    function elapsedSeconds() {
+      return (elapsedBeforePause + (running ? performance.now() - startedAt : 0)) / 1000;
+    }
+
+    function updateTimers() {
+      const elapsed = elapsedSeconds();
+      slots.forEach((slot, index) => {
+        const progress = Math.max(0, Math.min(1, (elapsed - slot.start) / slot.seconds));
+        const remaining = elapsed < slot.start ? slot.seconds : Math.max(0, slot.end - elapsed);
+        slot.clock.textContent = formatSeconds(Math.ceil(remaining));
+        slot.element.style.setProperty('--fill', `${progress * 100}%`);
+        slot.element.classList.toggle('is-done', elapsed >= slot.end);
+        slot.element.classList.toggle('is-ticking', elapsed >= slot.start && elapsed < slot.end && (running || elapsed > 0));
+        slot.element.classList.toggle('is-slide', index === current);
+        slot.element.setAttribute('aria-label', `Slide ${index + 1}, ${slot.label}: ${formatSeconds(Math.ceil(remaining))} restantes; prazo ${formatSeconds(slot.end)}`);
+      });
+      timeSummary.textContent = `${formatSeconds(elapsed)} / ${formatSeconds(limitSeconds)}`;
+      if (elapsed < plannedSeconds) {
+        timeBuffer.textContent = `Roteiro ${formatSeconds(plannedSeconds)} · margem ${formatSeconds(limitSeconds - plannedSeconds)}`;
+      } else if (elapsed < limitSeconds) {
+        timeBuffer.textContent = `Margem restante: ${formatSeconds(Math.ceil(limitSeconds - elapsed))}`;
+      } else {
+        timeBuffer.textContent = `Tempo excedido: +${formatSeconds(elapsed - limitSeconds)}`;
+      }
+    }
+
+    function toggleTimer() {
+      if (!timer_stat) return;
+      if (running) {
+        elapsedBeforePause += performance.now() - startedAt;
+        clearInterval(tick);
+        running = false;
+        timerToggle.textContent = 'Continuar';
+        timerToggle.setAttribute('aria-label', 'Continuar cronômetro');
+      } else {
+        startedAt = performance.now();
+        running = true;
+        timerToggle.textContent = 'Pausar';
+        timerToggle.setAttribute('aria-label', 'Pausar cronômetro');
+        tick = setInterval(updateTimers, 200);
+      }
+      updateTimers();
+    }
+
+    function resetTimer() {
+      clearInterval(tick);
+      running = false;
+      elapsedBeforePause = 0;
+      timerToggle.textContent = 'Iniciar';
+      timerToggle.setAttribute('aria-label', 'Iniciar cronômetro');
+      updateTimers();
     }
 
     function show(index, updateHash = true) {
@@ -990,8 +1174,11 @@
       bar.style.width = `${((current + 1) / slides.length) * 100}%`;
       progress.setAttribute('aria-valuenow', String(current + 1));
       if (updateHash) history.replaceState(null, '', `#${current + 1}`);
+      updateTimers();
     }
 
+    timerToggle.addEventListener('click', toggleTimer);
+    timerReset.addEventListener('click', resetTimer);
     prev.addEventListener('click', () => show(current - 1));
     next.addEventListener('click', () => show(current + 1));
     document.addEventListener('keydown', event => {
@@ -999,6 +1186,7 @@
       if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(event.key)) { event.preventDefault(); show(current - 1); }
       if (event.key === 'Home') { event.preventDefault(); show(0); }
       if (event.key === 'End') { event.preventDefault(); show(slides.length - 1); }
+      if (event.key.toLowerCase() === 't' && !event.ctrlKey && !event.metaKey) toggleTimer();
       if (event.key.toLowerCase() === 'f' && !event.ctrlKey && !event.metaKey) {
         if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.();
       }
@@ -1016,7 +1204,6 @@
     }, { passive: true });
     const initial = Number(location.hash.slice(1));
     show(Number.isInteger(initial) ? initial - 1 : 0, false);
-    startTimer();
   </script>
 </body>
 

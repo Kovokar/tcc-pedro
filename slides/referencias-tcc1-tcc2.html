@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Apresentações públicas de TCC 1 e TCC 2 em desenvolvimento de software, com sugestões para uma defesa sobre MIFARE Classic.">
+  <title>Apresentações de TCC 1 e TCC 2 · Desenvolvimento de sistemas</title>
+  <style>
+    :root { color-scheme: dark; --bg:#0c1322; --surface:#152238; --line:#31415b; --text:#edf4ff; --muted:#adc1dc; --blue:#72c9ff; --mint:#85e4c6; --gold:#ffda89; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:radial-gradient(circle at 85% 0%,#203a5d 0%,var(--bg) 38%); color:var(--text); font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    a { color:var(--blue); }
+    a:focus-visible,button:focus-visible { outline:3px solid var(--gold); outline-offset:3px; }
+    .wrap { width:min(1120px,calc(100% - 36px)); margin:auto; }
+    header { padding:68px 0 40px; }
+    .eyebrow { color:var(--mint); font-size:.78rem; font-weight:800; letter-spacing:.16em; text-transform:uppercase; }
+    h1 { max-width:850px; margin:12px 0 16px; font-size:clamp(2.3rem,5vw,4.3rem); line-height:1.08; letter-spacing:-.045em; }
+    .lead { max-width:800px; color:var(--muted); font-size:1.12rem; }
+    .meta { display:flex; flex-wrap:wrap; gap:10px; margin-top:26px; }
+    .meta span,.tag { border:1px solid var(--line); border-radius:100px; padding:5px 12px; color:var(--muted); font-size:.82rem; }
+    main { padding-bottom:72px; }
+    section { margin-top:44px; }
+    h2 { font-size:clamp(1.5rem,3vw,2rem); margin:0 0 10px; letter-spacing:-.025em; }
+    .section-intro { color:var(--muted); max-width:760px; margin:0 0 24px; }
+    .filters { display:flex; flex-wrap:wrap; gap:10px; margin:20px 0 24px; }
+    button { background:transparent; border:1px solid var(--line); color:var(--text); border-radius:10px; padding:10px 16px; font:inherit; cursor:pointer; }
+    button[aria-pressed="true"] { background:var(--mint); border-color:var(--mint); color:#0c2531; font-weight:700; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+    .card,.panel { background:rgba(21,34,56,.96); border:1px solid var(--line); border-radius:18px; padding:24px; }
+    .card { display:flex; flex-direction:column; min-height:310px; }
+    .card[hidden] { display:none; }
+    .card-top { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .stage { font-size:.78rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--mint); }
+    .stage.two { color:var(--gold); }
+    h3 { font-size:1.28rem; line-height:1.3; margin:18px 0 8px; }
+    .card p { color:var(--muted); margin:0 0 13px; }
+    .card .use { color:var(--text); }
+    .card a { margin-top:auto; display:inline-flex; align-items:center; gap:6px; font-weight:700; text-decoration:none; }
+    .card a:hover { text-decoration:underline; }
+    .compare { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+    .video { width:100%; aspect-ratio:16/9; border:0; border-radius:10px; background:#08101e; margin-top:16px; }
+    .panel h3 { margin-top:0; }
+    ol { margin:10px 0 0; padding-left:22px; }
+    li { padding-left:4px; margin:6px 0; }
+    .note { border-left:3px solid var(--gold); padding:12px 16px; background:#1d2b40; border-radius:0 10px 10px 0; color:var(--muted); }
+    footer { border-top:1px solid var(--line); color:var(--muted); padding:24px 0 40px; font-size:.9rem; }
+    @media (max-width:720px) { header{padding-top:44px}.grid,.compare{grid-template-columns:1fr}.card{min-height:auto} }
+    @media (prefers-reduced-motion:reduce) { html{scroll-behavior:auto} }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <div class="eyebrow">Pesquisa de referências · ADS e desenvolvimento de software</div>
+    <h1>Como outros alunos apresentam o TCC 1 e o TCC 2</h1>
+    <p class="lead">Exemplos públicos para observar roteiro, progressão da pesquisa e comunicação com a banca. Cada link abre a apresentação ou a página original em outra aba.</p>
+    <div class="meta"><span>4 apresentações</span><span>10 vídeos</span><span>2 etapas</span><span>Consulta: 30 nov. 2026</span></div>
+  </header>
+
+  <main class="wrap">
+    <section id="exemplos" aria-labelledby="titulo-exemplos">
+      <h2 id="titulo-exemplos">Apresentações encontradas</h2>
+      <p class="section-intro">Os temas são próximos de desenvolvimento de sistemas, mas pertencem a cursos e instituições diferentes. Use a organização das apresentações como referência e siga as exigências da sua banca.</p>
+      <div class="filters" role="group" aria-label="Filtrar apresentações por etapa">
+        <button type="button" data-filter="todos" aria-pressed="true">Todas</button>
+        <button type="button" data-filter="tcc1" aria-pressed="false">TCC 1</button>
+        <button type="button" data-filter="tcc2" aria-pressed="false">TCC 2</button>
+      </div>
+      <div class="grid" id="cards">
+        <article class="card" data-stage="tcc1">
+          <div class="card-top"><span class="stage">TCC 1 · apresentação</span><span class="tag">Engenharia de Software</span></div>
+          <h3>Um método para desenvolvimento de software baseado em microserviços</h3>
+          <p>Thiago Pereira Rosa. A sequência publicada passa por justificativa, trabalhos relacionados, objetivos, fundamentação, procedimentos metodológicos e cronograma.</p>
+          <p class="use"><strong>Observe:</strong> como o projeto conecta pergunta, método proposto e atividades futuras sem tratar o plano como resultado concluído.</p>
+          <a href="https://pt.slideshare.net/slideshow/um-mtodo-para-o-desenvolvimento-de-software-baseado-em-microservios/49964862" target="_blank" rel="noopener noreferrer" aria-label="Abrir apresentação de TCC 1 sobre microserviços">Abrir apresentação original ↗</a>
+        </article>
+        <article class="card" data-stage="tcc1">
+          <div class="card-top"><span class="stage">TCC 1 · apresentação</span><span class="tag">Desenvolvimento de aplicativo</span></div>
+          <h3>Desenvolvimento de aplicativo para ROS</h3>
+          <p>Caio Teixeira de Farias, UFVJM. Apresentação extensa que explica os conceitos técnicos necessários antes de chegar à proposta do aplicativo.</p>
+          <p class="use"><strong>Observe:</strong> o uso de esquemas e a progressão do contexto técnico. Para uma defesa curta, selecione apenas os conceitos indispensáveis.</p>
+          <a href="https://pt.slideshare.net/slideshow/apresentacao-tcc-tcc-desenvolvimento-aplicativo-para-o-ros-robotic-operating-system/109744018" target="_blank" rel="noopener noreferrer" aria-label="Abrir apresentação de TCC 1 sobre aplicativo ROS">Abrir apresentação original ↗</a>
+        </article>
+        <article class="card" data-stage="tcc2">
+          <div class="card-top"><span class="stage two">TCC 2 · apresentação</span><span class="tag">Análise e Desenvolvimento de Sistemas</span></div>
+          <h3>Ferramenta de gerenciamento de avaliações e desempenho</h3>
+          <p>Carlos Eduardo Treméa de Oliveira. Os slides mostram problema, solução, objetivos do sistema e do negócio, tecnologias e implementação.</p>
+          <p class="use"><strong>Observe:</strong> como a apresentação final demonstra a solução desenvolvida e liga suas funções ao problema inicial.</p>
+          <a href="https://pt.slideshare.net/slideshow/tcc-ii-curso-anlise-e-desenvolvimento-de-sistemas/9620780" target="_blank" rel="noopener noreferrer" aria-label="Abrir apresentação de TCC 2 sobre gerenciamento de avaliações">Abrir apresentação original ↗</a>
+        </article>
+        <article class="card" data-stage="tcc2">
+          <div class="card-top"><span class="stage two">TCC 2 · acervo de apresentações</span><span class="tag">Engenharia de Software</span></div>
+          <h3>Projetos de software da PUC Minas</h3>
+          <p>Repositório público de TCC II com links para slides usados em defesas, incluindo Apptite, BusCars e Tuscan, além de demonstrações e documentação.</p>
+          <p class="use"><strong>Observe:</strong> a relação entre apresentação, produto implementado, demonstração e documentação final. Abra os links “Apresentação” dentro do repositório.</p>
+          <a href="https://github.com/joaopauloaramuni/trabalho-de-conclusao-de-curso-ii" target="_blank" rel="noopener noreferrer" aria-label="Abrir acervo de apresentações de TCC 2 da PUC Minas">Abrir acervo original ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="videos" aria-labelledby="titulo-videos">
+      <h2 id="titulo-videos">Vídeos de defesas</h2>
+      <p class="section-intro">Gravações públicas identificadas pelo título e pela instituição ou canal que as publicou. Os vídeos incorporados dependem do YouTube; se o player não abrir, use o link original. Não há transcrição verificada nesta seleção.</p>
+      <div class="grid">
+        <article class="card">
+          <div class="card-top"><span class="stage">TCC 1 · defesa</span><span class="tag">Sistemas de Informação · UFC Crateús</span></div>
+          <h3>Defesa de TCC I — Andressa Carvalho de Medeiro</h3>
+          <p>Gravação publicada pelo canal do curso de Sistemas de Informação da UFC em Crateús.</p>
+          <iframe class="video" src="https://www.youtube-nocookie.com/embed/kXnEkwt9SWs" title="Defesa de TCC I de Andressa Carvalho de Medeiro" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          <p class="use"><strong>Observe:</strong> como o projeto é apresentado e como o estudante responde à banca.</p>
+          <a href="https://www.youtube.com/watch?v=kXnEkwt9SWs" target="_blank" rel="noopener noreferrer">Abrir vídeo original ↗</a>
+        </article>
+        <article class="card">
+          <div class="card-top"><span class="stage">TCC 1 · defesa</span><span class="tag">Sistemas de Informação · UFC Crateús</span></div>
+          <h3>Enriquecimento semântico de serviços e dados abertos</h3>
+          <p>Defesa de TCC I divulgada pela UFC Crateús, com objetivo de desenvolver uma abordagem para melhorar a descoberta e o uso de dados abertos.</p>
+          <iframe class="video" src="https://www.youtube-nocookie.com/embed/8QH6UOcYN6U" title="Defesa de TCC I sobre enriquecimento semântico de serviços" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          <p class="use"><strong>Observe:</strong> a passagem do contexto técnico ao problema e à proposta de pesquisa.</p>
+          <a href="https://www.youtube.com/watch?v=8QH6UOcYN6U" target="_blank" rel="noopener noreferrer">Abrir vídeo original ↗</a>
+        </article>
+        <article class="card">
+          <div class="card-top"><span class="stage two">TCC 2 · defesa</span><span class="tag">Sistemas de Informação · UFC Crateús</span></div>
+          <h3>Defesa de TCC II — Mikael Mota Feitosa Sales</h3>
+          <p>Gravação de defesa final publicada pelo mesmo canal do curso, útil para comparar a etapa final com as defesas de TCC I acima.</p>
+          <iframe class="video" src="https://www.youtube-nocookie.com/embed/1beEzvz7F68" title="Defesa de TCC II de Mikael Mota Feitosa Sales" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          <p class="use"><strong>Observe:</strong> que espaço a apresentação dá à execução e às conclusões.</p>
+          <a href="https://www.youtube.com/watch?v=1beEzvz7F68" target="_blank" rel="noopener noreferrer">Abrir vídeo original ↗</a>
+        </article>
+        <article class="card">
+          <div class="card-top"><span class="stage two">TCC final · defesa pública</span><span class="tag">ADS · IFRS Sertão</span></div>
+          <h3>LaSysDiversité — Tobias Basso</h3>
+          <p>Defesa pública de Tecnologia em Análise e Desenvolvimento de Sistemas anunciada pelo IFRS Campus Sertão. O anúncio não a classifica como TCC 1 ou TCC 2.</p>
+          <iframe class="video" src="https://www.youtube-nocookie.com/embed/9BWNhwCoDpM" title="Defesa de TCC em ADS LaSysDiversité" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          <p class="use"><strong>Observe:</strong> a condução de uma banca em ADS e a forma de explicar a solução ao público.</p>
+          <a href="https://www.youtube.com/watch?v=9BWNhwCoDpM" target="_blank" rel="noopener noreferrer">Abrir vídeo original ↗</a>
+        </article>
+        <article class="card">
+          <div class="card-top"><span class="stage">TCC 1 · defesa</span><span class="tag">Ciência da Computação · UFC Crateús</span></div>
+          <h3>Detecção de falhas em microsserviços</h3>
+          <p>Defesa de Adalberto Felipe Pinheiro Chaves sobre rastreamento distribuído e métricas. O projeto trata da identificação de falhas em uma arquitetura de software.</p>
+          <iframe class="video" src="https://www.youtube-nocookie.com/embed/34XSWrCs7qQ" title="Defesa de TCC I sobre detecção de falhas em microsserviços" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          <p class="use"><strong>Observe:</strong> como uma questão técnica é traduzida em problema, objetivo e plano de avaliação.</p>
+          <a href="https://www.youtube.com/watch?v=34XSWrCs7qQ" target="_blank" rel="noopener noreferrer">Abrir vídeo original ↗</a>
+        </article>
+        <article class="card">
+          <div class="card-top"><span class="stage">TCC 1 · defesa</span><span class="tag">Ciência da Computação · UFC Crateús</span></div>
+          <h3>Integração semântica de dados educacionais</h3>
+          <p>Defesa de Iude Kildare Meneses sobre uso de grafos de conhecimento no contexto escolar dos sertões de Crateús.</p>
+          <iframe class="video" src="https://www.youtube-nocookie.com/embed/QQufZxffjyE" title="Defesa de TCC I sobre integração semântica de dados educacionais" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          <p class="use"><strong>Observe:</strong> como o estudante delimita o domínio de aplicação e a contribuição proposta.</p>
+          <a href="https://www.youtube.com/watch?v=QQufZxffjyE" target="_blank" rel="noopener noreferrer">Abrir vídeo original ↗</a>
+        </article>
+        <article class="card">
+          <div class="card-top"><span class="stage two">TCC 2 · defesa</span><span class="tag">Ciência da Computação · UFC Crateús</span></div>
+          <h3>Aplicações acessíveis para pessoas com deficiência visual</h3>
+          <p>Defesa de Francisco David Nascimento Sousa sobre uma ferramenta de leitura assistida para Android.</p>
+          <iframe class="video" src="https://www.youtube-nocookie.com/embed/BRj_iKOuzfo" title="Defesa de TCC II sobre aplicações acessíveis para pessoas com deficiência visual" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          <p class="use"><strong>Observe:</strong> como a defesa final relaciona problemas identificados, solução desenvolvida e conclusões.</p>
+          <a href="https://www.youtube.com/watch?v=BRj_iKOuzfo" target="_blank" rel="noopener noreferrer">Abrir vídeo original ↗</a>
+        </article>
+        <article class="card">
+          <div class="card-top"><span class="stage two">TCC 2 · defesa</span><span class="tag">Ciência da Computação · UFC Crateús</span></div>
+          <h3>Visão computacional e IoT para chamada inteligente</h3>
+          <p>Defesa de Marlon Gonçalves Duarte sobre contagem e identificação de pessoas em sala de aula com processamento em dispositivo e na borda.</p>
+          <iframe class="video" src="https://www.youtube-nocookie.com/embed/Efcw5JNbYsg" title="Defesa de TCC II sobre chamada inteligente com visão computacional e IoT" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          <p class="use"><strong>Observe:</strong> a ligação entre arquitetura, avaliação do sistema e limites dos resultados.</p>
+          <a href="https://www.youtube.com/watch?v=Efcw5JNbYsg" target="_blank" rel="noopener noreferrer">Abrir vídeo original ↗</a>
+        </article>
+        <article class="card">
+          <div class="card-top"><span class="stage two">TCC · defesa pública</span><span class="tag">Instituto Federal · IFSP Birigui</span></div>
+          <h3>Sistema para gestão de redes de fibra óptica</h3>
+          <p>Banca de Felipe Alberto da Silva e Matheus H. dos Santos Custódio, do curso de Tecnologia em Sistemas para Internet. O título do vídeo não especifica TCC 1 ou TCC 2.</p>
+          <iframe class="video" src="https://www.youtube-nocookie.com/embed/CleY5UJd62k" title="Banca de TCC do IFSP Birigui sobre gestão de redes de fibra óptica" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          <p class="use"><strong>Observe:</strong> como um sistema técnico é apresentado a uma banca do Instituto Federal.</p>
+          <a href="https://www.youtube.com/watch?v=CleY5UJd62k" target="_blank" rel="noopener noreferrer">Abrir vídeo original ↗</a>
+        </article>
+        <article class="card">
+          <div class="card-top"><span class="stage two">TCC · defesa pública</span><span class="tag">Instituto Federal · IFSP Birigui</span></div>
+          <h3>Planejizze: controle financeiro pessoal</h3>
+          <p>Defesa de Weskley Pedro Pereira de Oliveira sobre um sistema de controle e gerenciamento financeiro. O título do vídeo não especifica TCC 1 ou TCC 2.</p>
+          <iframe class="video" src="https://www.youtube-nocookie.com/embed/VMMeITwLc_w" title="Defesa de TCC do IFSP Birigui sobre o sistema Planejizze" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          <p class="use"><strong>Observe:</strong> a explicação do problema, da solução desenvolvida e da participação da banca.</p>
+          <a href="https://www.youtube.com/watch?v=VMMeITwLc_w" target="_blank" rel="noopener noreferrer">Abrir vídeo original ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="titulo-comparacao">
+      <h2 id="titulo-comparacao">O que muda de uma defesa para a outra</h2>
+      <p class="section-intro">Esta comparação é uma síntese para planejar a fala, não uma regra universal. Um <a href="https://www.utfpr.edu.br/cursos/coordenacoes/graduacao/pato-branco/pb-tecnologia-em-analise-e-desenvolvimento-de-sistemas/documentos/tcc/RegulamentoInternoTCC_AprovadoColegiado.pdf/%40%40download/file" target="_blank" rel="noopener noreferrer">regulamento público de ADS da UTFPR</a> descreve o TCC 1 como apresentação do projeto e o TCC 2 como etapa posterior do trabalho.</p>
+      <div class="compare">
+        <div class="panel"><h3>TCC 1: defender o projeto</h3><ol><li>Problema e relevância</li><li>Pergunta, objetivos e limites</li><li>Fundamentação indispensável</li><li>O que a literatura já mostra</li><li>Método proposto e critérios de análise</li><li>Viabilidade, riscos e plano para o TCC 2</li></ol></div>
+        <div class="panel"><h3>TCC 2: defender a execução</h3><ol><li>Retomada breve da pergunta</li><li>O que foi efetivamente implementado ou testado</li><li>Configuração, dados e evidências</li><li>Resultados, falhas e limitações</li><li>Comparação com a literatura</li><li>Conclusões e recomendações sustentadas</li></ol></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="titulo-aplicacao">
+      <h2 id="titulo-aplicacao">Aplicação ao seu tema: MIFARE Classic</h2>
+      <div class="panel">
+        <p>Para a sua defesa de <strong>TCC 1</strong>, a sequência mais útil é: contexto do cartão → problema de segurança → pergunta e objetivos → distinção entre vulnerabilidade da cifra, do protocolo e da implantação → trabalhos centrais → modelo de ameaça → bancada e critérios de sucesso → condições que podem impedir um ensaio → atividades do TCC 2.</p>
+        <p>Reserve a demonstração de recuperação de chave, as medidas de tempo e a comparação dos resultados para o <strong>TCC 2</strong>. Na defesa atual, mostre como pretende registrar inclusive um resultado malsucedido ou um cenário não aplicável.</p>
+      </div>
+      <p class="note">Os trabalhos externos são referências de estrutura e comunicação. Seus resultados, tecnologias e regras institucionais não substituem as evidências nem as exigências do seu TCC.</p>
+    </section>
+  </main>
+
+  <footer><div class="wrap">Catálogo de links públicos. O conteúdo das apresentações permanece nos sites de seus autores e mantenedores.</div></footer>
+  <script>
+    const buttons = document.querySelectorAll('[data-filter]');
+    const cards = document.querySelectorAll('[data-stage]');
+    buttons.forEach(button => button.addEventListener('click', () => {
+      const selected = button.dataset.filter;
+      buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+      cards.forEach(card => { card.hidden = selected !== 'todos' && card.dataset.stage !== selected; });
+    }));
+  </script>
+</body>
+</html>
